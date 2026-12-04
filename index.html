@@ -18,7 +18,7 @@
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Hooku","url":"https://hooku.pro/","logo":"https://hooku.pro/apple-touch-icon.png","email":"info@hooku.pro","areaServed":"CL","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressCountry":"CL"}},{"@type":"SoftwareApplication","name":"Hooku","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"CRM con inteligencia artificial para clínicas estéticas y dentales: agente de IA en WhatsApp, agenda, cobro de evaluaciones y seguimiento de asistencia."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Hooku","url":"https://hooku.pro/","logo":"https://hooku.pro/apple-touch-icon.png","email":"info@hooku.pro","founder":{"@type":"Person","name":"Fernando Labbé Manríquez"},"areaServed":"CL","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressCountry":"CL"}},{"@type":"SoftwareApplication","name":"Hooku","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"CRM con inteligencia artificial para clínicas estéticas y dentales: agente de IA en WhatsApp, agenda, cobro de evaluaciones y seguimiento de asistencia."}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,7 +162,7 @@ nav a:hover{color:var(--n2)}
 .vs .b li::before{content:"✓";color:var(--v);font-weight:700}
 
 /* Caso */
-.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .card-case{background:var(--n);color:#fff;border-radius:24px;padding:32px}
 .card-case h3{font-size:28px}
 .card-case .loc{opacity:.9;margin:4px 0 24px;font-size:15px}
@@ -174,6 +174,22 @@ nav a:hover{color:var(--n2)}
 .ticks li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--n3);color:var(--n2);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:2px}
 .ticks b{color:var(--t)}
 
+.kicker{font-size:14px;font-weight:600;color:var(--n2);margin:0 0 10px}
+.doc{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#EDE9E4}
+.doc>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.doc figcaption{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 12px 30px -14px rgba(28,25,23,.4)}
+.doc .antu{width:88px;height:auto;display:block}
+.doc figcaption span{font-size:13px;color:var(--g);line-height:1.4}
+.doc figcaption b{display:block;color:var(--t);font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 0}
+.facts div{border:1px solid var(--l);border-radius:14px;padding:14px 16px}
+.facts dt{font-size:13px;color:var(--g)}
+.facts dd{margin:2px 0 0;font-weight:500;font-size:15px}
+.founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.founder>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+.founder .role{font-size:17px;font-weight:600;color:var(--n2);margin:6px 0 0}
+.founder .sub{margin:16px 0 0}
+.founder .btn{margin-top:28px}
 /* Grillas */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -207,7 +223,8 @@ footer a{color:var(--g)}
 footer img{height:22px;display:block}
 
 @media(max-width:980px){
-.hero .in,.tour,.case{grid-template-columns:minmax(0,1fr)}
+.hero .in,.tour,.case,.founder{grid-template-columns:minmax(0,1fr)}
+.doc,.founder>img{max-width:460px}
 .screen{position:static}
 .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -215,7 +232,7 @@ footer img{height:22px;display:block}
 .tab{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border:1px solid var(--l)}
 }
 @media(max-width:640px){
-.pains,.vs,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+.pains,.vs,.grid3,.grid4,.facts{grid-template-columns:minmax(0,1fr)}
 .flow{display:none}
 .hero p.lead{font-size:16px}
 .cta .btn{width:100%;justify-content:center}
@@ -235,7 +252,7 @@ footer img{height:22px;display:block}
       <a class="lk" href="#recorrido">Cómo funciona</a>
       <a class="lk" href="#problema">Problema</a>
       <a class="lk" href="#caso">Caso real</a>
-      <a class="lk" href="#preguntas">Preguntas</a>
+      <a class="lk" href="#equipo">Equipo</a>
       <a class="btn sm" href="#contacto">Solicitar demo</a>
     </nav>
   </div>
@@ -331,25 +348,28 @@ footer img{height:22px;display:block}
 
 <section id="caso">
   <div class="in case">
-    <div class="card-case">
-      <h3>Clínica Antü</h3>
-      <p class="loc">Odontología y medicina estética · Providencia, Santiago</p>
-      <dl>
-        <div><dt>Qué usa</dt><dd>Agente de WhatsApp, CRM, cobro de evaluaciones, confirmaciones y panel de gestión.</dd></div>
-        <div><dt>Conectado con</dt><dd>WhatsApp Business API, su software clínico, su pasarela de pago y sus anuncios de Meta.</dd></div>
-        <div><dt>Estado</dt><dd>En producción, atendiendo pacientes reales todos los días.</dd></div>
-      </dl>
-    </div>
+    <figure class="doc">
+      <img src="img/dra-carla.jpg" alt="Dra. Carla Labbé en Clínica Antü" width="640" height="800" loading="lazy">
+      <figcaption>
+        <img class="antu" src="img/antu-logo.jpg" alt="Clínica Antü" width="360" height="249" loading="lazy">
+        <span><b>Dra. Carla Labbé</b>Directora de Clínica Antü · Providencia, Santiago</span>
+      </figcaption>
+    </figure>
     <div>
+      <p class="kicker">Caso real · Clínica Antü</p>
       <h2>Hooku nació dentro de una clínica, no en una pizarra.</h2>
-      <p class="sub">Clínica Antü es la primera clínica que opera con Hooku. Cada función se construyó resolviendo un problema real de su día a día y se mide con los números de la propia clínica.</p>
+      <p class="sub">Clínica Antü, de odontología y estética facial, es la primera clínica que opera con Hooku. Cada función se construyó resolviendo un problema real de su día a día y se mide con los números de la propia clínica.</p>
       <ul class="ticks">
         <li><span><b>Respuesta inmediata</b> a cada persona que escribe desde un anuncio.</span></li>
         <li><span><b>Evaluaciones cobradas por link</b> y cuadradas con la caja de la clínica.</span></li>
         <li><span><b>Confirmaciones por WhatsApp</b> a quienes agendaron.</span></li>
-        <li><span><b>Panel para la dueña</b> con conversaciones, horas, evaluaciones pagadas y pacientes nuevos.</span></li>
+        <li><span><b>Panel para la dirección</b> con conversaciones, horas, evaluaciones pagadas y pacientes nuevos.</span></li>
         <li><span><b>Revisión nocturna de calidad</b>: los cambios al guion entran solo con aprobación de la clínica.</span></li>
       </ul>
+      <dl class="facts">
+        <div><dt>Conectado con</dt><dd>WhatsApp Business API, software clínico, pasarela de pago y anuncios de Meta</dd></div>
+        <div><dt>Estado</dt><dd>En producción, con pacientes reales todos los días</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -376,6 +396,20 @@ footer img{height:22px;display:block}
       <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 17.5"/><path d="M6 19h11.5"/></svg></div><h3>Google Cloud</h3><p>Acceso cifrado, puertos de administración cerrados a internet y copias de respaldo.</p></div>
       <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>IA con reglas</h3><p>No da diagnósticos, no cotiza tratamientos por chat y deriva a una persona cuando corresponde.</p></div>
       <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Revisión continua</h3><p>Auditoría de seguridad automática cada semana y revisión de cada cambio antes de producción.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="in founder">
+    <img src="img/fernando-labbe.jpg" alt="Fernando Labbé Manríquez, fundador de Hooku" width="640" height="800" loading="lazy">
+    <div>
+      <p class="kicker">Quién está detrás</p>
+      <h2>Fernando Labbé Manríquez</h2>
+      <p class="role">Fundador de Hooku</p>
+      <p class="sub">Fernando viene de la consultoría comercial para clínicas y centros de bienestar. Ahí vio una y otra vez el mismo problema: la clínica paga por anuncios, la gente escribe, y en el camino entre el chat y el sillón se pierden la mayoría de los pacientes.</p>
+      <p class="sub">Hooku es su respuesta: un sistema que atiende, agenda y hace seguimiento como lo haría el mejor equipo comercial, construido y probado todos los días dentro de una clínica real.</p>
+      <a class="btn" href="mailto:info@hooku.pro?subject=Hola%20Fernando">Escribirle a Fernando</a>
     </div>
   </div>
 </section>
