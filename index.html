@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hooku · CRM con IA y WhatsApp para clínicas estéticas y dentales</title>
-<meta name="description" content="Hooku es un CRM con inteligencia artificial para clínicas estéticas y dentales en Chile. Un agente de IA atiende WhatsApp, agenda la evaluación, la cobra por link y acompaña al paciente hasta que asiste.">
+<meta name="description" content="Hooku es un CRM con inteligencia artificial para clínicas estéticas y dentales en Chile. Su agente atiende WhatsApp en segundos, agenda la evaluación, la cobra por link y acompaña al paciente hasta que asiste.">
 <link rel="canonical" href="https://hooku.pro/">
 <meta name="theme-color" content="#F97316">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -18,341 +18,469 @@
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "name": "Hooku",
-      "url": "https://hooku.pro/",
-      "logo": "https://hooku.pro/apple-touch-icon.png",
-      "email": "info@hooku.pro",
-      "areaServed": "CL",
-      "address": { "@type": "PostalAddress", "addressLocality": "Santiago", "addressCountry": "CL" }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Hooku",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "description": "CRM con inteligencia artificial para clínicas estéticas y dentales: agente de IA en WhatsApp, agenda, cobro de evaluaciones y seguimiento de asistencia."
-    }
-  ]
-}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Hooku","url":"https://hooku.pro/","logo":"https://hooku.pro/apple-touch-icon.png","email":"info@hooku.pro","areaServed":"CL","address":{"@type":"PostalAddress","addressLocality":"Santiago","addressCountry":"CL"}},{"@type":"SoftwareApplication","name":"Hooku","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"CRM con inteligencia artificial para clínicas estéticas y dentales: agente de IA en WhatsApp, agenda, cobro de evaluaciones y seguimiento de asistencia."}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --naranja: #F97316; --naranja-osc: #C2410C; --naranja-suave: #FFEDD5;
-    --tinta: #1C1917; --crema: #FFF7ED; --gris: #57534E; --gris-claro: #A8A29E;
-    --linea: #E7E5E4; --fondo: #FFFFFF; --hueso: #FAFAF9; --verde: #15803D; --wa: #E7FFDB;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--fondo); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  a { color: var(--naranja-osc); }
-  img { max-width: 100%; }
-  .envoltura { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+/* VOICE  occasion: landing de producto para dueñas de clínica y para revisores de Google
+   IDEA   el recorrido real del paciente, del anuncio al sillón, mostrado con el producto funcionando
+   PICTURE demo de WhatsApp en vivo (elige tratamiento) + recorrido de 6 etapas con pantallas del producto
+   COLOUR blanco y crema de marca, tinta #1C1917, naranja Hooku #F97316, verde WhatsApp de apoyo
+   TYPE   Poppins 700 para títulos, Poppins 400 para texto
+   LAYOUT laptop: título a la izquierda, demo a la derecha; celular: título, demo, botones */
+:root{color-scheme:light;--n:#F97316;--n2:#C2410C;--n3:#FFEDD5;--t:#1C1917;--c:#FFF7ED;--g:#57534E;--g2:#A8A29E;--l:#E7E5E4;--h:#FAFAF9;--v:#15803D;--wa:#D9FDD3;--wab:#EFEAE2;--wah:#075E54}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--n2)}
+img{max-width:100%}
+.in{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(64px,8vw,104px)}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700;max-width:820px}
+.sub{color:var(--g);font-size:17px;max-width:680px;margin:14px 0 44px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--n);color:#fff!important;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:12px;border:0;font:inherit;font-weight:600;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--n2)}
+.btn:active{transform:translateY(1px)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--t)!important;box-shadow:inset 0 0 0 1.5px var(--l)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--t)}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--n);outline-offset:2px}
 
-  /* Encabezado */
-  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--linea); }
-  header .envoltura { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-  header .marca img { height: 30px; display: block; }
-  nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
-  nav a { color: var(--tinta); text-decoration: none; }
-  nav a:hover { color: var(--naranja-osc); }
-  @media (max-width: 860px) { nav a.enlace { display: none; } }
+/* Encabezado */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--l)}
+header .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+header .logo img{height:30px;display:block}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a{color:var(--t);text-decoration:none}
+nav a:hover{color:var(--n2)}
+@media(max-width:900px){nav a.lk{display:none}}
 
-  .boton { display: inline-block; background: var(--naranja); color: #fff !important; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 12px; transition: background .15s; }
-  .boton:hover { background: var(--naranja-osc); }
-  .boton.chico { padding: 8px 16px; font-size: 14px; border-radius: 10px; }
-  .boton.claro { background: transparent; color: var(--tinta) !important; border: 1.5px solid var(--linea); }
-  .boton.claro:hover { border-color: var(--tinta); background: transparent; }
+/* Portada */
+.hero{background:linear-gradient(180deg,var(--c),#fff 92%);padding-block:clamp(40px,6vw,80px) clamp(56px,7vw,96px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--n2);background:var(--n3);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--v);box-shadow:0 0 0 3px #DCFCE7}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.05;font-weight:700;margin-bottom:22px}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--g);margin:0 0 30px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--g);list-style:none;padding:0}
+.checks li::before{content:"✓";color:var(--v);font-weight:700;margin-right:7px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.flow div{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px}
+.flow b{display:block;font-size:14px}
+.flow span{font-size:13px;color:var(--g)}
 
-  /* Portada */
-  .portada { background: linear-gradient(180deg, var(--crema) 0%, #fff 100%); padding: 72px 0 110px; }
-  .portada .envoltura { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-  .etiqueta { display: inline-block; font-size: 13px; font-weight: 500; color: var(--naranja-osc); background: var(--naranja-suave); padding: 5px 13px; border-radius: 99px; margin-bottom: 20px; }
-  .portada h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 0 0 20px; font-weight: 700; letter-spacing: -.02em; }
-  .portada h1 span { color: var(--naranja); }
-  .portada p.bajada-portada { font-size: 19px; color: var(--gris); margin: 0 0 30px; max-width: 560px; }
-  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-  .sellos { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font-size: 14px; color: var(--gris); }
-  .sellos span::before { content: "✓"; color: var(--verde); font-weight: 700; margin-right: 7px; }
+/* Demo en vivo */
+.demo{background:#fff;border:1px solid var(--l);border-radius:24px;box-shadow:0 30px 70px -30px rgba(28,25,23,.35);overflow:hidden}
+.demo .top{padding:18px 18px 14px;border-bottom:1px solid var(--l)}
+.demo .top b{font-size:15px;display:block}
+.demo .top small{color:var(--g);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-size:13px;padding:7px 13px;border-radius:99px;border:1.5px solid var(--l);background:#fff;color:var(--t);cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--t)}
+.chip[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
+.wa{background:var(--wab)}
+.wa .bar{background:var(--wah);color:#fff;display:flex;align-items:center;gap:12px;padding:11px 16px;font-size:14px}
+.wa .av{width:34px;height:34px;border-radius:50%;background:var(--n);display:grid;place-items:center;font-weight:700}
+.wa .bar small{display:block;opacity:.85;font-size:12px}
+.msgs{padding:16px 14px;display:flex;flex-direction:column;gap:7px;min-height:330px;font-size:14px;line-height:1.45}
+.m{max-width:82%;padding:7px 11px 6px;border-radius:10px;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:pop .25s ease-out both}
+.m.p{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.m.b{background:var(--wa);align-self:flex-end;border-top-right-radius:3px}
+.m .tag{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--n);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.m.link b{display:block;color:var(--wah)}
+.m.typing{display:flex;gap:4px;padding:11px 12px}
+.m.typing i{width:6px;height:6px;border-radius:50%;background:#8696A0;animation:dot 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+.status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:12px 18px;font-size:13px;border-top:1px solid var(--l);background:#fff;color:var(--g)}
+.status b{color:var(--v)}
+.status .replay{margin-left:auto;background:none;border:0;font:inherit;font-size:13px;color:var(--n2);font-weight:600;cursor:pointer;padding:6px 0}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
 
-  /* Maqueta de producto */
-  .maqueta { position: relative; }
-  .telefono { background: #fff; border: 1px solid var(--linea); border-radius: 28px; box-shadow: 0 30px 60px -20px rgba(28,25,23,.25); overflow: hidden; max-width: 360px; margin-left: auto; }
-  .telefono .barra { background: #075E54; color: #fff; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
-  .telefono .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--naranja); display: flex; align-items: center; justify-content: center; font-weight: 700; }
-  .telefono .barra small { display: block; opacity: .8; font-size: 12px; }
-  .chat { background: #ECE5DD; padding: 16px 14px 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; }
-  .burbuja { max-width: 82%; padding: 8px 12px; border-radius: 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
-  .burbuja.ella { background: #fff; justify-self: start; border-top-left-radius: 4px; }
-  .burbuja.bot { background: var(--wa); justify-self: end; border-top-right-radius: 4px; }
-  .burbuja.pago { background: var(--wa); justify-self: end; border-top-right-radius: 4px; }
-  .burbuja.pago b { display: block; color: #075E54; }
-  .ficha { position: absolute; left: -24px; bottom: -64px; background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 14px 16px; box-shadow: 0 18px 40px -16px rgba(28,25,23,.28); font-size: 13px; width: 230px; }
-  .ficha .fila { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; color: var(--gris); }
-  .ficha .fila b { color: var(--tinta); font-weight: 600; }
-  .ficha .titulo { font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-  .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); display: inline-block; }
+/* Recorrido */
+.tour{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;text-align:left;font:inherit;background:transparent;border:0;border-radius:16px;padding:16px;cursor:pointer;color:var(--t)}
+.tab .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#fff;border:1.5px solid var(--l);color:var(--g)}
+.tab b{display:block;font-size:17px;line-height:1.3}
+.tab span{display:block;color:var(--g);font-size:15px;margin-top:4px}
+.tab:hover{background:#fff}
+.tab[aria-selected=true]{background:#fff;box-shadow:0 1px 0 var(--l),0 12px 30px -18px rgba(28,25,23,.3)}
+.tab[aria-selected=true] .num{background:var(--n);border-color:var(--n);color:#fff}
+.screen{position:sticky;top:96px;background:#fff;border:1px solid var(--l);border-radius:22px;box-shadow:0 30px 70px -34px rgba(28,25,23,.35);overflow:hidden}
+.screen .chrome{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--l);background:var(--h)}
+.screen .chrome i{width:10px;height:10px;border-radius:50%;background:var(--l)}
+.screen .chrome span{margin-left:10px;font-size:12px;color:var(--g2)}
+.pane{padding:22px;min-height:400px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.pane h4{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pane h4 small{font-weight:500;color:var(--g);font-size:12px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--l);border-radius:12px}
+.row .ini{width:34px;height:34px;border-radius:50%;background:var(--n3);color:var(--n2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.row b{display:block;font-size:14px}
+.row span{color:var(--g);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--h);color:var(--g);white-space:nowrap}
+.badge.ok{background:#DCFCE7;color:var(--v)}
+.badge.hot{background:var(--n3);color:var(--n2)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{border:1.5px solid var(--l);border-radius:12px;padding:12px;text-align:center}
+.slot b{display:block;font-size:18px}
+.slot span{font-size:12px;color:var(--g)}
+.slot.sel{border-color:var(--n);background:var(--c)}
+.slot.off{opacity:.45;text-decoration:line-through}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;padding:14px;border:1px solid var(--l);border-radius:12px}
+.kv dt{color:var(--g)}
+.kv dd{margin:0;font-weight:600;text-align:right}
+.note{font-size:12px;color:var(--g2)}
+.funnel{display:grid;gap:10px}
+.funnel div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:13px}
+.funnel .bar{height:26px;border-radius:7px;background:var(--n)}
+.funnel b{text-align:right;font-variant-numeric:tabular-nums}
 
-  /* Secciones */
-  section { padding: 88px 0; }
-  .sobre { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--naranja-osc); margin: 0 0 10px; }
-  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 14px; font-weight: 700; letter-spacing: -.015em; }
-  .bajada { color: var(--gris); max-width: 700px; margin: 0 0 44px; font-size: 17px; }
-  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-  .tarjeta { border: 1px solid var(--linea); border-radius: 18px; padding: 26px; background: #fff; }
-  .tarjeta h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.3; }
-  .tarjeta p { margin: 0; color: var(--gris); font-size: 15px; }
-  .icono { width: 44px; height: 44px; border-radius: 12px; background: var(--naranja-suave); color: var(--naranja-osc); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-  .icono svg { width: 22px; height: 22px; }
-  .rejilla.tres { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 900px) { .rejilla.tres { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .rejilla.tres { grid-template-columns: 1fr; } }
-  .hueso { background: var(--hueso); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+/* Problema */
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pain{border:1px solid var(--l);border-radius:20px;padding:26px;background:#fff;display:grid;gap:10px;align-content:start}
+.pain h3{font-size:19px;line-height:1.3}
+.pain .cost{font-size:14px;color:var(--g)}
+.pain .cost b{color:var(--t)}
+.pain .fix{font-size:14px;background:var(--c);border-radius:12px;padding:12px 14px}
+.pain .fix b{color:var(--n2)}
+.dk{background:var(--t);color:#fff}
+.dk .sub{color:#D6D3D1}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vs>div{border-radius:20px;padding:28px}
+.vs .a{background:#292524}
+.vs .b{background:#fff;color:var(--t)}
+.vs h3{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--g2)}
+.vs .b h3{color:var(--n2)}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.vs .a li::before{content:"✕";color:#F87171;font-weight:700}
+.vs .b li::before{content:"✓";color:var(--v);font-weight:700}
 
-  /* Problema */
-  .fugas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .fuga { padding: 26px; border-radius: 18px; background: #fff; border: 1px solid var(--linea); }
-  .fuga .cifra { font-size: 15px; font-weight: 600; color: var(--naranja-osc); margin-bottom: 6px; }
-  .fuga h3 { margin: 0 0 6px; font-size: 19px; }
-  .fuga p { margin: 0; color: var(--gris); font-size: 15px; }
+/* Caso */
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.card-case{background:var(--n);color:#fff;border-radius:24px;padding:32px}
+.card-case h3{font-size:28px}
+.card-case .loc{opacity:.9;margin:4px 0 24px;font-size:15px}
+.card-case dl{margin:0;display:grid;gap:16px}
+.card-case dt{font-size:13px;opacity:.85}
+.card-case dd{margin:2px 0 0;font-weight:500}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;color:var(--g)}
+.ticks li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--n3);color:var(--n2);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.ticks b{color:var(--t)}
 
-  /* Pasos */
-  .pasos { counter-reset: paso; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .paso { position: relative; padding: 26px; border-radius: 18px; background: #fff; border: 1px solid var(--linea); }
-  .paso::before { counter-increment: paso; content: counter(paso); display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--naranja); color: #fff; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 14px; }
-  .paso h3 { margin: 0 0 8px; font-size: 18px; }
-  .paso p { margin: 0; color: var(--gris); font-size: 15px; }
+/* Grillas */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{border:1px solid var(--l);border-radius:20px;padding:24px;background:#fff}
+.tile h3{font-size:17px;line-height:1.3;margin-bottom:8px}
+.tile p{margin:0;color:var(--g);font-size:15px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--n3);color:var(--n2);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:22px;height:22px}
+.soft{background:var(--h);border-block:1px solid var(--l)}
+.step{position:relative}
+.step .k{font-size:14px;font-weight:700;color:var(--n2);margin-bottom:8px;display:block}
 
-  /* Caso */
-  .caso { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
-  .caso .cuadro { background: var(--tinta); color: var(--crema); border-radius: 22px; padding: 34px; }
-  .caso .cuadro h3 { color: #fff; font-size: 24px; margin: 0 0 6px; }
-  .caso .cuadro .lugar { color: var(--gris-claro); font-size: 14px; margin: 0 0 22px; }
-  .caso .cuadro dl { margin: 0; display: grid; gap: 14px; }
-  .caso .cuadro dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--gris-claro); }
-  .caso .cuadro dd { margin: 2px 0 0; font-size: 15px; }
-  .lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .lista li { padding-left: 30px; position: relative; color: var(--gris); }
-  .lista li b { color: var(--tinta); font-weight: 600; }
-  .lista li::before { content: ""; position: absolute; left: 0; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--naranja); box-shadow: 0 0 0 4px var(--naranja-suave); }
+/* Preguntas */
+details{border-bottom:1px solid var(--l);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--n);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--g);margin:10px 0 0;max-width:780px}
 
-  /* Preguntas */
-  details { border-bottom: 1px solid var(--linea); padding: 18px 0; }
-  details summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  details summary::-webkit-details-marker { display: none; }
-  details summary::after { content: "+"; color: var(--naranja); font-size: 22px; line-height: 1; }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--gris); margin: 10px 0 0; max-width: 760px; }
+/* Cierre */
+.close{background:var(--t);color:#fff;text-align:center}
+.close h2{margin:0 auto}
+.close p{color:#D6D3D1;font-size:17px;margin:16px auto 30px;max-width:580px}
+.close .mail{display:block;margin-top:18px;color:#D6D3D1;font-size:15px}
+.close .mail a{color:#fff}
+footer{padding-block:36px;font-size:14px;color:var(--g)}
+footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer .links{display:flex;gap:22px;flex-wrap:wrap}
+footer a{color:var(--g)}
+footer img{height:22px;display:block}
 
-  /* Contacto */
-  .contacto { background: var(--tinta); color: var(--crema); text-align: center; }
-  .contacto h2 { color: #fff; }
-  .contacto p { color: #D6D3D1; margin: 0 auto 28px; max-width: 580px; font-size: 17px; }
-  .contacto .correo { display: block; margin-top: 16px; color: #D6D3D1; font-size: 15px; }
-  .contacto .correo a { color: #fff; }
-
-  footer { padding: 36px 0; font-size: 14px; color: var(--gris); }
-  footer .envoltura { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
-  footer .enlaces { display: flex; gap: 22px; flex-wrap: wrap; }
-  footer a { color: var(--gris); }
-  footer img { height: 22px; display: block; }
-
-  @media (max-width: 960px) {
-    .portada .envoltura, .caso { grid-template-columns: 1fr; }
-    .telefono { margin: 0 auto; }
-    .ficha { left: 50%; transform: translateX(-190px); }
-    .pasos { grid-template-columns: 1fr 1fr; }
-    .fugas { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    section { padding: 64px 0; }
-    .portada { padding: 48px 0 72px; }
-    .pasos { grid-template-columns: 1fr; }
-    .ficha { position: static; transform: none; margin: 16px auto 0; width: 100%; max-width: 360px; }
-    .acciones .boton { width: 100%; text-align: center; }
-  }
+@media(max-width:980px){
+.hero .in,.tour,.case{grid-template-columns:minmax(0,1fr)}
+.screen{position:static}
+.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.tab{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border:1px solid var(--l)}
+}
+@media(max-width:640px){
+.pains,.vs,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}
+.flow{display:none}
+.hero p.lead{font-size:16px}
+.cta .btn{width:100%;justify-content:center}
+.pane{padding:16px;min-height:0}
+.funnel div{grid-template-columns:minmax(0,110px) minmax(0,1fr) 40px}
+.msgs{min-height:300px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="envoltura">
-    <a class="marca" href="/" aria-label="Hooku, inicio"><img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="98" height="30"></a>
+  <div class="in">
+    <a class="logo" href="#inicio" aria-label="Hooku, inicio"><img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="98" height="30"></a>
     <nav aria-label="Principal">
-      <a class="enlace" href="#problema">Problema</a>
-      <a class="enlace" href="#como-funciona">Cómo funciona</a>
-      <a class="enlace" href="#caso">Caso real</a>
-      <a class="enlace" href="#preguntas">Preguntas</a>
-      <a class="boton chico" href="#contacto">Contacto</a>
+      <a class="lk" href="#recorrido">Cómo funciona</a>
+      <a class="lk" href="#problema">Problema</a>
+      <a class="lk" href="#caso">Caso real</a>
+      <a class="lk" href="#preguntas">Preguntas</a>
+      <a class="btn sm" href="#contacto">Solicitar demo</a>
     </nav>
   </div>
 </header>
 
-<main>
-<div class="portada">
-  <div class="envoltura">
+<main id="inicio">
+<div class="hero">
+  <div class="in">
     <div>
-      <span class="etiqueta">CRM con IA para clínicas · Hecho en Chile</span>
-      <h1>Del anuncio al sillón, <span>sin perder pacientes</span> en el camino.</h1>
-      <p class="bajada-portada">Hooku es un CRM con inteligencia artificial para clínicas estéticas y dentales. Su agente atiende WhatsApp en segundos, agenda la evaluación, la cobra por link de pago y acompaña al paciente hasta que asiste.</p>
-      <div class="acciones">
-        <a class="boton" href="mailto:info@hooku.pro?subject=Quiero%20conocer%20Hooku">Solicitar una demo</a>
-        <a class="boton claro" href="#como-funciona">Ver cómo funciona</a>
+      <span class="pill"><i></i>Funcionando hoy en una clínica en Santiago</span>
+      <h1>Tu clínica responde, agenda y cobra en WhatsApp. A cualquier hora.</h1>
+      <p class="lead">Hooku es un CRM con inteligencia artificial para clínicas estéticas y dentales. Su agente conversa con cada persona que llega desde tus anuncios, la lleva a una evaluación pagada y la acompaña hasta que se sienta en el sillón.</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">Solicitar una demo</a>
+        <a class="btn ghost" href="#recorrido">Ver cómo funciona</a>
       </div>
-      <div class="sellos">
-        <span>WhatsApp Business API oficial</span>
-        <span>Funcionando en una clínica real</span>
-        <span>Infraestructura en Google Cloud</span>
+      <ul class="checks">
+        <li>API oficial de WhatsApp Business</li>
+        <li>Tu equipo puede intervenir siempre</li>
+        <li>Hecho en Chile</li>
+      </ul>
+      <div class="flow" aria-label="Resumen">
+        <div><b>1. Llega el mensaje</b><span>desde tu anuncio, de día o de noche</span></div>
+        <div><b>2. Hooku agenda y cobra</b><span>con horas reales de tu agenda</span></div>
+        <div><b>3. Tú atiendes</b><span>con el paciente ya comprometido</span></div>
       </div>
     </div>
 
-    <div class="maqueta" aria-label="Ejemplo de conversación atendida por Hooku">
-      <div class="telefono">
-        <div class="barra"><div class="avatar">C</div><div>Clínica<small>Atendido por Hooku · en línea</small></div></div>
-        <div class="chat">
-          <div class="burbuja ella">Hola, vi el anuncio de armonización facial. ¿Cómo funciona?</div>
-          <div class="burbuja bot">¡Hola! Qué bueno que escribes 😊 ¿Qué te gustaría mejorar?</div>
-          <div class="burbuja ella">El contorno de la mandíbula.</div>
-          <div class="burbuja bot">Lo vemos en una evaluación con la doctora. Tengo el miércoles a las 11:00, ¿te acomoda?</div>
-          <div class="burbuja ella">Sí, perfecto.</div>
-          <div class="burbuja pago"><b>Reserva tu hora</b>Te dejo el link seguro para confirmar.</div>
+    <div class="demo" aria-label="Demostración de una conversación atendida por Hooku">
+      <div class="top">
+        <b>Mira al agente atender</b>
+        <small>Elige un tratamiento y observa la conversación.</small>
+        <div class="chips" role="group" aria-label="Tratamiento">
+          <button class="chip" type="button" data-k="arm" aria-pressed="true">Armonización facial</button>
+          <button class="chip" type="button" data-k="son" aria-pressed="false">Diseño de sonrisa</button>
+          <button class="chip" type="button" data-k="ali" aria-pressed="false">Alineadores</button>
+          <button class="chip" type="button" data-k="bot" aria-pressed="false">Toxina botulínica</button>
         </div>
       </div>
-      <div class="ficha" aria-hidden="true">
-        <div class="titulo"><span class="punto"></span>Ficha en el CRM</div>
-        <div class="fila"><span>Etapa</span><b>Evaluación pagada</b></div>
-        <div class="fila"><span>Origen</span><b>Anuncio Meta</b></div>
-        <div class="fila"><span>Recordatorio</span><b>24 h antes</b></div>
+      <div class="wa">
+        <div class="bar"><div class="av">C</div><div>Tu clínica<small>en línea · atendido por Hooku</small></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
       </div>
+      <div class="status"><span>Evaluación: <b id="st">Pagada ✓</b></span><span id="hr">Miércoles 11:00</span><button class="replay" type="button" id="replay">Ver de nuevo ↻</button></div>
     </div>
   </div>
 </div>
 
-<section id="problema">
-  <div class="envoltura">
-    <p class="sobre">El problema</p>
-    <h2>Las clínicas pagan por anuncios, pero los pacientes se pierden en el chat.</h2>
-    <p class="bajada">Una clínica estética invierte cada mes en redes sociales para que la gente escriba. Después, casi todo depende de que alguien conteste rápido y bien, y de que la persona llegue el día de su hora. Ahí es donde se pierde la plata.</p>
-    <div class="fugas">
-      <div class="fuga"><div class="cifra">Fuga 1</div><h3>Nadie responde a tiempo</h3><p>Los mensajes llegan de noche, en fin de semana o cuando la recepción está atendiendo. El interés se enfría en minutos.</p></div>
-      <div class="fuga"><div class="cifra">Fuga 2</div><h3>Conversaciones sin cierre</h3><p>Se responde el precio y nada más. Sin un guion, la conversación no termina en una hora agendada.</p></div>
-      <div class="fuga"><div class="cifra">Fuga 3</div><h3>Agendan y no llegan</h3><p>Una hora reservada sin compromiso ni seguimiento termina en un sillón vacío y una profesional esperando.</p></div>
+<section id="recorrido">
+  <div class="in">
+    <h2>Así trabaja Hooku, del anuncio al sillón.</h2>
+    <p class="sub">Un recorrido por lo que pasa con cada persona que escribe a tu clínica. Toca cada etapa para ver la pantalla.</p>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Etapas">
+        <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="pane" data-i="0"><span class="num">1</span><span><b>Todo llega a una bandeja</b><span>WhatsApp y Messenger juntos, con el anuncio que trajo a cada persona.</span></span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="1"><span class="num">2</span><span><b>Responde en segundos</b><span>Con el tono de tu clínica y el guion de cada tratamiento.</span></span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="2"><span class="num">3</span><span><b>Ofrece horas reales</b><span>Lee la agenda de cada profesional y propone solo lo que está libre.</span></span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="3"><span class="num">4</span><span><b>Cobra la evaluación</b><span>Link de pago seguro. Quien paga su hora, llega.</span></span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="4"><span class="num">5</span><span><b>Confirma la asistencia</b><span>Mensajes de confirmación antes de la cita, sin que nadie los mande a mano.</span></span></button>
+        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="5"><span class="num">6</span><span><b>Muestra los números</b><span>El embudo completo para la dueña, todos los días.</span></span></button>
+      </div>
+      <div class="screen">
+        <div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div>
+        <div class="pane" id="pane" role="tabpanel"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="como-funciona" class="hueso">
-  <div class="envoltura">
-    <p class="sobre">Cómo funciona</p>
-    <h2>Un agente de IA que trabaja como el mejor equipo de recepción.</h2>
-    <p class="bajada">Hooku se conecta al WhatsApp de la clínica y a su agenda. El equipo ve todo en un panel y puede tomar cualquier conversación cuando quiera.</p>
-    <div class="pasos">
-      <div class="paso"><h3>Responde en segundos</h3><p>El agente contesta a cualquier hora con el tono y el guion de cada tratamiento, sin sonar a robot.</p></div>
-      <div class="paso"><h3>Agenda la evaluación</h3><p>Entiende qué quiere lograr la persona y le ofrece las horas libres de la profesional que corresponde.</p></div>
-      <div class="paso"><h3>Cobra por link</h3><p>Envía un link de pago seguro para confirmar la evaluación. Pagar la hora asegura el compromiso.</p></div>
-      <div class="paso"><h3>Asegura la asistencia</h3><p>Confirma, recuerda y hace seguimiento hasta el día de la cita. Medimos asistencias, no mensajes.</p></div>
+<section id="problema" class="soft">
+  <div class="in">
+    <h2>Lo que hoy le cuesta pacientes a una clínica.</h2>
+    <p class="sub">Las clínicas pagan cada mes para que la gente escriba. Después, casi todo depende de contestar rápido y bien, y de que la persona llegue a su hora.</p>
+    <div class="pains">
+      <div class="pain"><h3>Terminas de atender y hay 30 WhatsApp sin responder.</h3><p class="cost"><b>Lo que cuesta:</b> la persona que esperaba agenda en otra clínica.</p><p class="fix"><b>Con Hooku:</b> cada mensaje se responde en segundos, también a las 11 de la noche.</p></div>
+      <div class="pain"><h3>Se responde el precio y la conversación muere.</h3><p class="cost"><b>Lo que cuesta:</b> leads pagados que nunca llegan a una evaluación.</p><p class="fix"><b>Con Hooku:</b> el agente entiende qué quiere lograr la persona y la lleva a una evaluación con la profesional.</p></div>
+      <div class="pain"><h3>Agendan y no llegan.</h3><p class="cost"><b>Lo que cuesta:</b> un sillón vacío y una profesional esperando.</p><p class="fix"><b>Con Hooku:</b> la evaluación se paga al agendar y la asistencia se confirma antes de la cita.</p></div>
+      <div class="pain"><h3>No sabes qué anuncio trae pacientes de verdad.</h3><p class="cost"><b>Lo que cuesta:</b> inversión en publicidad decidida a ciegas.</p><p class="fix"><b>Con Hooku:</b> cada paciente queda unido al anuncio que lo trajo, hasta la venta.</p></div>
     </div>
   </div>
 </section>
 
-<section id="producto">
-  <div class="envoltura">
-    <p class="sobre">El producto</p>
-    <h2>Todo el camino del paciente en una sola plataforma.</h2>
-    <p class="bajada">Hooku reúne lo que hoy está repartido entre el teléfono de la recepción, planillas y la agenda.</p>
-    <div class="rejilla tres">
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Agente de IA en WhatsApp</h3><p>Sobre la API oficial de WhatsApp Business de Meta, con reglas claras de lo que puede y no puede decir.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div><h3>CRM de pacientes</h3><p>Cada persona con su etapa, conversación, origen y próximos pasos. El equipo puede intervenir en cualquier momento.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Agenda conectada</h3><p>Lee la disponibilidad real del software clínico y reserva la hora sin pasar por la recepción.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>Cobro de evaluaciones</h3><p>Links de pago con pasarela chilena. El pago queda asociado a la ficha del paciente.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Origen de cada paciente</h3><p>Qué anuncio trajo a quién, con píxel y API de conversiones de Meta, para invertir donde de verdad funciona.</p></div>
-      <div class="tarjeta"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Control de calidad</h3><p>Cada noche se revisan las conversaciones del agente. Las mejoras al guion solo entran con la aprobación de la clínica.</p></div>
+<section class="dk">
+  <div class="in">
+    <h2>Lo mismo de siempre, resuelto.</h2>
+    <p class="sub">Sin cambiar tu software clínico ni tu número de WhatsApp.</p>
+    <div class="vs">
+      <div class="a"><h3>Antes</h3><ul><li>Mensajes sin responder fuera de horario</li><li>Horas reservadas sin compromiso</li><li>Seguimiento en el teléfono de la recepción</li><li>Reportes armados a mano, cuando se puede</li></ul></div>
+      <div class="b"><h3>Con Hooku</h3><ul><li>Respuesta en segundos, todos los días</li><li>Evaluación pagada al agendar</li><li>Cada paciente con su etapa en un CRM</li><li>Embudo y ventas al día en un panel</li></ul></div>
     </div>
   </div>
 </section>
 
-<section id="caso" class="hueso">
-  <div class="envoltura caso">
-    <div class="cuadro">
-      <p class="sobre" style="color:#FDBA74">Caso real</p>
+<section id="caso">
+  <div class="in case">
+    <div class="card-case">
       <h3>Clínica Antü</h3>
-      <p class="lugar">Odontología y medicina estética · Providencia, Santiago</p>
+      <p class="loc">Odontología y medicina estética · Providencia, Santiago</p>
       <dl>
         <div><dt>Qué usa</dt><dd>Agente de WhatsApp, CRM, cobro de evaluaciones, confirmaciones y panel de gestión.</dd></div>
-        <div><dt>Conectado con</dt><dd>WhatsApp Business API, agenda y caja de su software clínico, pasarela de pago y anuncios de Meta.</dd></div>
+        <div><dt>Conectado con</dt><dd>WhatsApp Business API, su software clínico, su pasarela de pago y sus anuncios de Meta.</dd></div>
         <div><dt>Estado</dt><dd>En producción, atendiendo pacientes reales todos los días.</dd></div>
       </dl>
     </div>
     <div>
       <h2>Hooku nació dentro de una clínica, no en una pizarra.</h2>
-      <p class="bajada">Clínica Antü es la primera clínica que opera con Hooku. Cada función del producto se construyó resolviendo un problema real de su día a día, y se mide con los números de la propia clínica.</p>
-      <ul class="lista">
-        <li><b>Respuesta inmediata</b> a cada persona que escribe desde un anuncio, a cualquier hora.</li>
-        <li><b>Evaluaciones cobradas por link</b>, conciliadas con la caja de la clínica.</li>
-        <li><b>Confirmaciones por WhatsApp</b> a quienes agendaron, para que lleguen a su hora.</li>
-        <li><b>Panel para la dueña</b> con el embudo completo: conversaciones, horas agendadas, evaluaciones pagadas y pacientes nuevos.</li>
+      <p class="sub">Clínica Antü es la primera clínica que opera con Hooku. Cada función se construyó resolviendo un problema real de su día a día y se mide con los números de la propia clínica.</p>
+      <ul class="ticks">
+        <li><span><b>Respuesta inmediata</b> a cada persona que escribe desde un anuncio.</span></li>
+        <li><span><b>Evaluaciones cobradas por link</b> y cuadradas con la caja de la clínica.</span></li>
+        <li><span><b>Confirmaciones por WhatsApp</b> a quienes agendaron.</span></li>
+        <li><span><b>Panel para la dueña</b> con conversaciones, horas, evaluaciones pagadas y pacientes nuevos.</span></li>
+        <li><span><b>Revisión nocturna de calidad</b>: los cambios al guion entran solo con aprobación de la clínica.</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="tecnologia">
-  <div class="envoltura">
-    <p class="sobre">Tecnología y seguridad</p>
-    <h2>Construido para manejar información sensible con cuidado.</h2>
-    <p class="bajada">Las clínicas confían a Hooku conversaciones de sus pacientes. Por eso la seguridad es parte del diseño, no un agregado.</p>
-    <div class="rejilla">
-      <div class="tarjeta"><h3>Una instalación por clínica</h3><p>Cada clínica tiene su propio servidor y su propia base de datos. La información no se mezcla entre clientes.</p></div>
-      <div class="tarjeta"><h3>Google Cloud</h3><p>Hooku corre en Google Cloud, con acceso cifrado (HTTPS), puertos de administración cerrados a internet y copias de respaldo.</p></div>
-      <div class="tarjeta"><h3>IA con reglas</h3><p>Modelos de lenguaje de última generación, con límites estrictos: no da diagnósticos, no inventa precios y deriva a una persona cuando corresponde.</p></div>
-      <div class="tarjeta"><h3>Revisión continua</h3><p>Auditoría de seguridad automática cada semana y revisión de cada cambio antes de llegar a producción.</p></div>
+<section class="soft" id="empezar">
+  <div class="in">
+    <h2>Cómo empezamos con tu clínica.</h2>
+    <p class="sub">Nosotros hacemos la conexión. Tú nos cuentas cómo trabaja tu clínica.</p>
+    <div class="grid4">
+      <div class="tile step"><span class="k">Paso 1</span><h3>Conversamos</h3><p>Entendemos tus tratamientos, profesionales, horarios y cómo llegan hoy tus pacientes.</p></div>
+      <div class="tile step"><span class="k">Paso 2</span><h3>Conectamos</h3><p>WhatsApp Business, tu agenda, tu pasarela de pago y tus anuncios de Meta.</p></div>
+      <div class="tile step"><span class="k">Paso 3</span><h3>Escribimos el guion</h3><p>Lo que el agente dice, lo que nunca dice y cuándo pasa la conversación a una persona.</p></div>
+      <div class="tile step"><span class="k">Paso 4</span><h3>Encendemos y medimos</h3><p>Revisamos cada semana contigo qué conversaciones terminan en el sillón.</p></div>
     </div>
   </div>
 </section>
 
-<section id="preguntas" class="hueso">
-  <div class="envoltura">
-    <p class="sobre">Preguntas frecuentes</p>
+<section id="seguridad">
+  <div class="in">
+    <h2>Pensado para información sensible.</h2>
+    <p class="sub">Las clínicas confían a Hooku conversaciones de sus pacientes. La seguridad es parte del diseño, no un agregado.</p>
+    <div class="grid4">
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>Una instalación por clínica</h3><p>Servidor y base de datos propios. La información no se mezcla entre clientes.</p></div>
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 17.5"/><path d="M6 19h11.5"/></svg></div><h3>Google Cloud</h3><p>Acceso cifrado, puertos de administración cerrados a internet y copias de respaldo.</p></div>
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>IA con reglas</h3><p>No da diagnósticos, no cotiza tratamientos por chat y deriva a una persona cuando corresponde.</p></div>
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Revisión continua</h3><p>Auditoría de seguridad automática cada semana y revisión de cada cambio antes de producción.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" class="soft">
+  <div class="in">
     <h2>Lo que nos preguntan las clínicas.</h2>
     <div style="margin-top:28px">
-      <details><summary>¿Hooku reemplaza a mi equipo de recepción?</summary><p>No. Hooku se encarga de responder rápido, ordenar y hacer seguimiento, para que el equipo dedique su tiempo a los pacientes que ya están en la clínica. Cualquier persona del equipo puede tomar una conversación cuando quiera.</p></details>
-      <details><summary>¿Qué necesito para empezar?</summary><p>Un número de WhatsApp Business, acceso a la agenda de la clínica y una cuenta en una pasarela de pago. Nosotros hacemos la conexión y escribimos el guion junto a la clínica.</p></details>
-      <details><summary>¿El agente habla de precios o da diagnósticos?</summary><p>No. Por diseño, el agente no entrega diagnósticos ni cotiza tratamientos por chat. Su trabajo es entender qué busca la persona y llevarla a una evaluación con la profesional.</p></details>
+      <details><summary>¿Hooku reemplaza a mi equipo de recepción?</summary><p>No. Hooku responde rápido, ordena y hace seguimiento, para que tu equipo dedique su tiempo a los pacientes que ya están en la clínica. Cualquier persona del equipo puede tomar una conversación cuando quiera.</p></details>
+      <details><summary>¿Qué necesito para empezar?</summary><p>Un número de WhatsApp Business, acceso a la agenda de la clínica y una cuenta en una pasarela de pago. Nosotros hacemos la conexión y escribimos el guion contigo.</p></details>
+      <details><summary>¿El agente habla de precios o da diagnósticos?</summary><p>No. Por diseño no entrega diagnósticos ni cotiza tratamientos por chat. Su trabajo es entender qué busca la persona y llevarla a una evaluación con la profesional.</p></details>
       <details><summary>¿Con qué clínicas trabaja Hooku?</summary><p>Clínicas de medicina estética, odontología estética y centros de bienestar en Chile que reciben pacientes a través de anuncios en redes sociales.</p></details>
-      <details><summary>¿Cómo se protegen los datos de los pacientes?</summary><p>Cada clínica tiene su propia instalación, el acceso es cifrado y solo personal autorizado puede entrar al panel. Más detalle en nuestra <a href="privacidad.html">política de privacidad</a>.</p></details>
+      <details><summary>¿Cómo se protegen los datos de los pacientes?</summary><p>Cada clínica tiene su propia instalación, el acceso es cifrado y solo personal autorizado entra al panel. Más detalle en nuestra <a href="privacidad.html">política de privacidad</a>.</p></details>
     </div>
   </div>
 </section>
 
-<section class="contacto" id="contacto">
-  <div class="envoltura">
-    <h2>Conversemos</h2>
-    <p>Estamos sumando nuevas clínicas en Chile. Escríbenos y te mostramos Hooku funcionando con conversaciones reales.</p>
-    <a class="boton" href="mailto:info@hooku.pro?subject=Quiero%20conocer%20Hooku">Solicitar una demo</a>
-    <span class="correo">o escríbenos a <a href="mailto:info@hooku.pro">info@hooku.pro</a></span>
+<section class="close" id="contacto">
+  <div class="in">
+    <h2>Llena tu agenda sin vivir en el WhatsApp.</h2>
+    <p>Estamos sumando nuevas clínicas en Chile. Escríbenos y te mostramos Hooku funcionando.</p>
+    <a class="btn" href="mailto:info@hooku.pro?subject=Quiero%20conocer%20Hooku">Solicitar una demo</a>
+    <span class="mail">o escríbenos a <a href="mailto:info@hooku.pro">info@hooku.pro</a></span>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="envoltura">
+  <div class="in">
     <img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="72" height="22">
-    <div class="enlaces">
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#caso">Caso real</a>
-      <a href="privacidad.html">Privacidad</a>
-      <a href="mailto:info@hooku.pro">info@hooku.pro</a>
-    </div>
+    <div class="links"><a href="#recorrido">Cómo funciona</a><a href="#caso">Caso real</a><a href="privacidad.html">Privacidad</a><a href="mailto:info@hooku.pro">info@hooku.pro</a></div>
     <span>© 2026 Hooku · Santiago, Chile</span>
   </div>
 </footer>
 
+<script>
+{
+const C={
+ arm:{h:'Miércoles 11:00',m:[['p','Hola! vi el anuncio de armonización facial 😊'],['b','¡Hola! Qué bueno que escribes. ¿Qué te gustaría mejorar?'],['p','El contorno de la mandíbula, la siento poco definida'],['b','Te entiendo. Eso lo vemos en una evaluación con la doctora.'],['b','Tengo miércoles 11:00 o jueves 16:30. ¿Cuál te acomoda?'],['p','Miércoles 11 porfa'],['l','Reserva tu hora','Te dejo el link seguro para confirmar 👇']]},
+ son:{h:'Jueves 10:30',m:[['p','Hola, quiero cambiar mi sonrisa, ¿hacen carillas?'],['b','¡Hola! Sí, trabajamos diseño de sonrisa. ¿Qué te molesta hoy?'],['p','Tengo los dientes de distinto tamaño'],['b','Eso tiene solución. La doctora lo revisa en una evaluación presencial.'],['b','¿Te sirve jueves 10:30 o sábado 9:30?'],['p','Jueves!'],['l','Reserva tu hora','Aquí puedes confirmar tu evaluación 👇']]},
+ ali:{h:'Lunes 18:00',m:[['p','Hola cuánto salen los alineadores invisibles?'],['b','¡Hola! Depende de cada caso, por eso partimos con una evaluación.'],['b','¿Los buscas por apiñamiento o por separación de dientes?'],['p','Apiñamiento abajo'],['b','Perfecto. Tengo lunes 18:00 o martes 12:00 con la especialista.'],['p','Lunes me sirve'],['l','Reserva tu hora','Confirma con este link seguro 👇']]},
+ bot:{h:'Viernes 15:00',m:[['p','Hola, me interesa botox para la frente'],['b','¡Hola! ¿Es la primera vez que te lo haces?'],['p','Sí, primera vez, me da un poco de nervio'],['b','Es súper normal. La doctora te explica todo en la evaluación.'],['b','¿Te acomoda viernes 15:00 o el lunes 10:00?'],['p','Viernes'],['l','Reserva tu hora','Te dejo el link para confirmar 👇']]}
+};
+const box=document.getElementById('msgs'),st=document.getElementById('st'),hr=document.getElementById('hr');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const html=([t,a,b])=>t==='p'?`<div class="m p">${esc(a)}</div>`:t==='b'?`<div class="m b"><span class="tag">IA</span>${esc(a)}</div>`:`<div class="m b link"><b>${esc(a)}</b>${esc(b)}</div>`;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let key='arm',timer=null;
+function show(k,animate){
+  key=k;clearTimeout(timer);const s=C[k];hr.textContent=s.h;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));
+  if(!animate||calm){box.innerHTML=s.m.map(html).join('');st.textContent='Pagada ✓';return}
+  box.innerHTML='';st.textContent='Conversando…';let i=0;
+  const next=()=>{
+    if(i>=s.m.length){st.textContent='Pagada ✓';return}
+    const msg=s.m[i];
+    if(msg[0]!=='p'){box.insertAdjacentHTML('beforeend','<div class="m b typing"><i></i><i></i><i></i></div>');timer=setTimeout(()=>{box.lastElementChild.remove();box.insertAdjacentHTML('beforeend',html(msg));i++;timer=setTimeout(next,500)},700)}
+    else{box.insertAdjacentHTML('beforeend',html(msg));i++;timer=setTimeout(next,800)}
+  };
+  next();
+}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>show(c.dataset.k,true)));
+document.getElementById('replay').addEventListener('click',()=>show(key,true));
+show('arm',false);
+
+const P=[
+ `<h4>Bandeja <small>WhatsApp · Messenger</small></h4>
+  <div class="row"><span class="ini">VR</span><span><b>Valentina R.</b><span>Hola! vi el anuncio de armonización…</span></span><span class="badge hot">Nuevo · 23:40</span></div>
+  <div class="row"><span class="ini">CM</span><span><b>Camila M.</b><span>¿Hacen carillas de resina?</span></span><span class="badge">Anuncio Sonrisa</span></div>
+  <div class="row"><span class="ini">JP</span><span><b>Javiera P.</b><span>Perfecto, nos vemos el jueves</span></span><span class="badge ok">Agendada</span></div>
+  <div class="row"><span class="ini">FS</span><span><b>Francisca S.</b><span>Me interesa botox para la frente</span></span><span class="badge">Messenger</span></div>
+  <p class="note">Ejemplo con datos ficticios.</p>`,
+ `<h4>Valentina R. <small>respuesta en 6 segundos</small></h4>
+  <div class="wa" style="border-radius:14px"><div class="msgs" style="min-height:0">
+  <div class="m p">Hola! vi el anuncio de armonización facial 😊</div>
+  <div class="m b"><span class="tag">IA</span>¡Hola Valentina! Qué bueno que escribes.</div>
+  <div class="m b"><span class="tag">IA</span>¿Qué te gustaría mejorar?</div>
+  <div class="m p">El contorno de la mandíbula</div></div></div>
+  <p class="note">El guion lo define la clínica: tono, tratamientos y lo que el agente nunca dice.</p>`,
+ `<h4>Agenda · Dra. evaluadora <small>esta semana</small></h4>
+  <div class="slots"><div class="slot off"><b>09:30</b><span>Lun</span></div><div class="slot sel"><b>11:00</b><span>Mié</span></div><div class="slot"><b>16:30</b><span>Jue</span></div><div class="slot off"><b>12:00</b><span>Jue</span></div><div class="slot"><b>10:00</b><span>Sáb</span></div><div class="slot off"><b>11:30</b><span>Sáb</span></div></div>
+  <p class="note">Las horas tachadas ya están ocupadas en el software clínico. El agente nunca las ofrece.</p>`,
+ `<h4>Link de pago · Evaluación <small>pasarela chilena</small></h4>
+  <dl class="kv"><dt>Paciente</dt><dd>Valentina R.</dd><dt>Cita</dt><dd>Miércoles 11:00</dd><dt>Profesional</dt><dd>Dra. evaluadora</dd><dt>Estado</dt><dd><span class="badge ok">Pagada ✓</span></dd></dl>
+  <p class="note">El pago queda unido a la ficha del paciente y se cuadra con la caja de la clínica.</p>`,
+ `<h4>Confirmaciones <small>mañana</small></h4>
+  <div class="row"><span class="ini">VR</span><span><b>Valentina R. · 11:00</b><span>Confirmó: “Ahí estaré 🙌”</span></span><span class="badge ok">Confirmada</span></div>
+  <div class="row"><span class="ini">JP</span><span><b>Javiera P. · 12:30</b><span>Mensaje enviado 10:00</span></span><span class="badge">Esperando</span></div>
+  <div class="row"><span class="ini">AL</span><span><b>Andrea L. · 16:00</b><span>Pidió cambiar la hora</span></span><span class="badge hot">Reagendar</span></div>
+  <p class="note">Ejemplo con datos ficticios.</p>`,
+ `<h4>Embudo del mes <small>panel de la dueña</small></h4>
+  <div class="funnel">
+   <div><span>Conversaciones</span><span class="bar" style="width:100%"></span><b>420</b></div>
+   <div><span>Horas agendadas</span><span class="bar" style="width:34%"></span><b>142</b></div>
+   <div><span>Evaluaciones pagadas</span><span class="bar" style="width:21%"></span><b>88</b></div>
+   <div><span>Asistieron</span><span class="bar" style="width:17%"></span><b>71</b></div>
+   <div><span>Pacientes nuevos</span><span class="bar" style="width:8%"></span><b>33</b></div>
+  </div>
+  <p class="note">Ejemplo con datos ficticios. En cada clínica se llena solo con sus números reales.</p>`
+];
+const pane=document.getElementById('pane'),tabs=[...document.querySelectorAll('.tab')];
+function sel(i){tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));pane.innerHTML=P[i]}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();sel(n)}})});
+sel(0);
+}
+</script>
 </body>
 </html>
