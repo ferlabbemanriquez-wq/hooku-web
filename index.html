@@ -47,8 +47,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700;max-width:8
 .btn.sm{padding:9px 16px;font-size:14px;border-radius:10px}
 .btn.ghost{background:#fff;color:var(--t)!important;box-shadow:inset 0 0 0 1.5px var(--l)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--t)}
-.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--n);outline-offset:2px}
-
+.btn:focus-visible,
 /* Encabezado */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--l)}
 header .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
@@ -102,15 +101,6 @@ nav a:hover{color:var(--n2)}
 @keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
 
 /* Recorrido */
-.tour{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
-.tabs{display:flex;flex-direction:column;gap:6px}
-.tab{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;text-align:left;font:inherit;background:transparent;border:0;border-radius:16px;padding:16px;cursor:pointer;color:var(--t)}
-.tab .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#fff;border:1.5px solid var(--l);color:var(--g)}
-.tab b{display:block;font-size:17px;line-height:1.3}
-.tab span{display:block;color:var(--g);font-size:15px;margin-top:4px}
-.tab:hover{background:#fff}
-.tab[aria-selected=true]{background:#fff;box-shadow:0 1px 0 var(--l),0 12px 30px -18px rgba(28,25,23,.3)}
-.tab[aria-selected=true] .num{background:var(--n);border-color:var(--n);color:#fff}
 .screen{position:sticky;top:96px;background:#fff;border:1px solid var(--l);border-radius:22px;box-shadow:0 30px 70px -34px rgba(28,25,23,.35);overflow:hidden}
 .screen .chrome{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--l);background:var(--h)}
 .screen .chrome i{width:10px;height:10px;border-radius:50%;background:var(--l)}
@@ -140,6 +130,31 @@ nav a:hover{color:var(--n2)}
 .funnel .bar{height:26px;border-radius:7px;background:var(--n)}
 .funnel b{text-align:right;font-variant-numeric:tabular-nums}
 
+.stages{display:grid;gap:clamp(40px,6vw,72px)}
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stage:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.stage:nth-child(even) .stxt{order:2}
+.stxt .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--n);color:#fff;margin-bottom:16px}
+.stxt h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin-bottom:10px}
+.stxt p{margin:0;color:var(--g);font-size:17px}
+.stage .screen{position:static}
+.stage .pane{min-height:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+.cal .dh{color:var(--g2);font-weight:600;font-size:12px}
+.cal .d{padding:8px 0;border-radius:9px;color:var(--g2)}
+.cal .free{background:var(--n3);color:var(--n2);font-weight:600}
+.cal .sel{background:var(--n);color:#fff}
+.cal .past{opacity:.4}
+.rsv{border:1px solid var(--l);border-radius:16px;padding:18px;display:grid;gap:14px}
+.rsv-top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.rsv-top img{width:72px;height:auto;display:block}
+.rsv-top span{font-size:13px;color:var(--g)}
+.rsv-top b{display:block;color:var(--t);font-size:16px}
+.rsv-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12px;text-align:center}
+.rsv-steps li{padding:6px 2px;border-radius:8px;background:var(--h);color:var(--g)}
+.rsv-steps .ok{background:#DCFCE7;color:var(--v)}
+.rsv-steps .on{background:var(--n);color:#fff;font-weight:600}
+.rsv-pay{justify-content:center;cursor:default}
 /* Problema */
 .pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pain{border:1px solid var(--l);border-radius:20px;padding:26px;background:#fff;display:grid;gap:10px;align-content:start}
@@ -223,13 +238,12 @@ footer a{color:var(--g)}
 footer img{height:22px;display:block}
 
 @media(max-width:980px){
-.hero .in,.tour,.case,.founder{grid-template-columns:minmax(0,1fr)}
+.hero .in,.stage,.case,.founder{grid-template-columns:minmax(0,1fr)}
+.stage:nth-child(even) .stxt{order:0}
 .doc,.founder>img{max-width:460px}
 .screen{position:static}
 .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.tab{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border:1px solid var(--l)}
 }
 @media(max-width:640px){
 .pains,.vs,.grid3,.grid4,.facts{grid-template-columns:minmax(0,1fr)}
@@ -250,6 +264,7 @@ footer img{height:22px;display:block}
     <a class="logo" href="#inicio" aria-label="Hooku, inicio"><img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="98" height="30"></a>
     <nav aria-label="Principal">
       <a class="lk" href="#recorrido">Cómo funciona</a>
+      <a class="lk" href="#recorrido-4">Reservas</a>
       <a class="lk" href="#problema">Problema</a>
       <a class="lk" href="#caso">Caso real</a>
       <a class="lk" href="#equipo">Equipo</a>
@@ -304,19 +319,63 @@ footer img{height:22px;display:block}
 <section id="recorrido">
   <div class="in">
     <h2>Así trabaja Hooku, del anuncio al sillón.</h2>
-    <p class="sub">Un recorrido por lo que pasa con cada persona que escribe a tu clínica. Toca cada etapa para ver la pantalla.</p>
-    <div class="tour">
-      <div class="tabs" role="tablist" aria-label="Etapas">
-        <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="pane" data-i="0"><span class="num">1</span><span><b>Todo llega a una bandeja</b><span>WhatsApp y Messenger juntos, con el anuncio que trajo a cada persona.</span></span></button>
-        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="1"><span class="num">2</span><span><b>Responde en segundos</b><span>Con el tono de tu clínica y el guion de cada tratamiento.</span></span></button>
-        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="2"><span class="num">3</span><span><b>Ofrece horas reales</b><span>Lee la agenda de cada profesional y propone solo lo que está libre.</span></span></button>
-        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="3"><span class="num">4</span><span><b>Cobra la evaluación</b><span>Link de pago seguro. Quien paga su hora, llega.</span></span></button>
-        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="4"><span class="num">5</span><span><b>Confirma la asistencia</b><span>Mensajes de confirmación antes de la cita, sin que nadie los mande a mano.</span></span></button>
-        <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="pane" data-i="5"><span class="num">6</span><span><b>Muestra los números</b><span>El embudo completo para la dueña, todos los días.</span></span></button>
+    <p class="sub">Lo que pasa con cada persona que escribe a tu clínica, con las pantallas del producto y datos de ejemplo.</p>
+    <div class="stages">
+      <div class="stage">
+        <div class="stxt"><span class="num">1</span><h3>Todo llega a una bandeja</h3><p>WhatsApp y Messenger juntos, con el anuncio que trajo a cada persona. Tu equipo ve cada conversación y puede tomarla cuando quiera.</p></div>
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div><div class="pane"><h4>Bandeja <small>WhatsApp · Messenger</small></h4>
+  <div class="row"><span class="ini">VR</span><span><b>Valentina R.</b><span>Hola! vi el anuncio de armonización…</span></span><span class="badge hot">Nuevo · 23:40</span></div>
+  <div class="row"><span class="ini">CM</span><span><b>Camila M.</b><span>¿Hacen carillas de resina?</span></span><span class="badge">Anuncio Sonrisa</span></div>
+  <div class="row"><span class="ini">JP</span><span><b>Javiera P.</b><span>Perfecto, nos vemos el jueves</span></span><span class="badge ok">Agendada</span></div>
+  <div class="row"><span class="ini">FS</span><span><b>Francisca S.</b><span>Me interesa botox para la frente</span></span><span class="badge">Messenger</span></div>
+  <p class="note">Ejemplo con datos ficticios.</p></div></div>
       </div>
-      <div class="screen">
-        <div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div>
-        <div class="pane" id="pane" role="tabpanel"></div>
+      <div class="stage">
+        <div class="stxt"><span class="num">2</span><h3>Responde en segundos</h3><p>Con el tono de tu clínica y el guion de cada tratamiento. Entiende qué quiere lograr la persona antes de hablar de horas.</p></div>
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div><div class="pane"><h4>Valentina R. <small>respuesta en 6 segundos</small></h4>
+  <div class="wa" style="border-radius:14px"><div class="msgs" style="min-height:0">
+  <div class="m p">Hola! vi el anuncio de armonización facial 😊</div>
+  <div class="m b"><span class="tag">IA</span>¡Hola Valentina! Qué bueno que escribes.</div>
+  <div class="m b"><span class="tag">IA</span>¿Qué te gustaría mejorar?</div>
+  <div class="m p">El contorno de la mandíbula</div></div></div>
+  <p class="note">El guion lo define la clínica: tono, tratamientos y lo que el agente nunca dice.</p></div></div>
+      </div>
+      <div class="stage">
+        <div class="stxt"><span class="num">3</span><h3>Calendario con horas reales</h3><p>Hooku lee la agenda de cada profesional en tu software clínico, respeta sus días especiales y feriados, y solo ofrece lo que está libre.</p></div>
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div><div class="pane"><h4>Agenda · Dra. evaluadora <small>diciembre</small></h4>
+  <div class="cal"><span class="dh">L</span><span class="dh">M</span><span class="dh">M</span><span class="dh">J</span><span class="dh">V</span><span class="dh">S</span><span class="dh">D</span><span></span><span class="d past">1</span><span class="d past">2</span><span class="d past">3</span><span class="d">4</span><span class="d free">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><span class="d free sel">9</span><span class="d free">10</span><span class="d">11</span><span class="d free">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span><span class="d free">16</span><span class="d free">17</span><span class="d">18</span><span class="d">19</span><span class="d">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span><span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d">28</span><span class="d">29</span><span class="d">30</span><span class="d">31</span></div>
+  <div class="slots"><div class="slot off"><b>09:30</b><span>Mié 9</span></div><div class="slot sel"><b>11:00</b><span>Mié 9</span></div><div class="slot"><b>16:30</b><span>Mié 9</span></div></div>
+  <p class="note">Los días en naranjo tienen horas libres en el software clínico. El agente y la página de reserva solo ofrecen esas.</p></div></div>
+      </div>
+      <div class="stage" id="recorrido-4">
+        <div class="stxt"><span class="num">4</span><h3>Página de reserva con pago</h3><p>Un link propio de tu clínica: la persona deja sus datos, elige día y hora en el calendario y paga la evaluación. Quien paga su hora, llega.</p></div>
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i><span>reserva.hooku</span></div><div class="pane"><div class="rsv">
+   <div class="rsv-top"><img src="img/antu-logo.jpg" alt="Clínica Antü" width="72" height="50"><span><b>Agenda tu evaluación con la doctora</b>Evaluación orofacial · 30 min · Providencia</span></div>
+   <ol class="rsv-steps"><li class="ok">Tus datos</li><li class="ok">2 preguntas</li><li class="ok">Día y hora</li><li class="on">Pago</li></ol>
+   <dl class="kv"><dt>Paciente</dt><dd>Valentina R.</dd><dt>Cita</dt><dd>Miércoles 9 · 11:00</dd><dt>Hora retenida</dt><dd>por 1 hora</dd></dl>
+   <span class="btn rsv-pay">Pagar y confirmar mi hora</span>
+  </div>
+  <p class="note">Página de reserva de Clínica Antü, con datos ficticios. El mismo link lo manda el agente por WhatsApp o va en anuncios y clases en vivo. Al pagar, la hora queda en la agenda.</p></div></div>
+      </div>
+      <div class="stage">
+        <div class="stxt"><span class="num">5</span><h3>Confirma la asistencia</h3><p>Mensajes de confirmación antes de la cita, sin que nadie los mande a mano. Si alguien necesita cambiar la hora, queda marcado.</p></div>
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div><div class="pane"><h4>Confirmaciones <small>mañana</small></h4>
+  <div class="row"><span class="ini">VR</span><span><b>Valentina R. · 11:00</b><span>Confirmó: “Ahí estaré 🙌”</span></span><span class="badge ok">Confirmada</span></div>
+  <div class="row"><span class="ini">JP</span><span><b>Javiera P. · 12:30</b><span>Mensaje enviado 10:00</span></span><span class="badge">Esperando</span></div>
+  <div class="row"><span class="ini">AL</span><span><b>Andrea L. · 16:00</b><span>Pidió cambiar la hora</span></span><span class="badge hot">Reagendar</span></div>
+  <p class="note">Ejemplo con datos ficticios.</p></div></div>
+      </div>
+      <div class="stage">
+        <div class="stxt"><span class="num">6</span><h3>Muestra los números</h3><p>El embudo completo para la dirección: conversaciones, horas, evaluaciones pagadas, asistencia y pacientes nuevos.</p></div>
+        <div class="screen"><div class="chrome"><i></i><i></i><i></i><span>panel de Hooku</span></div><div class="pane"><h4>Embudo del mes <small>panel de la dueña</small></h4>
+  <div class="funnel">
+   <div><span>Conversaciones</span><span class="bar" style="width:100%"></span><b>420</b></div>
+   <div><span>Horas agendadas</span><span class="bar" style="width:34%"></span><b>142</b></div>
+   <div><span>Evaluaciones pagadas</span><span class="bar" style="width:21%"></span><b>88</b></div>
+   <div><span>Asistieron</span><span class="bar" style="width:17%"></span><b>71</b></div>
+   <div><span>Pacientes nuevos</span><span class="bar" style="width:8%"></span><b>33</b></div>
+  </div>
+  <p class="note">Ejemplo con datos ficticios. En cada clínica se llena solo con sus números reales.</p></div></div>
       </div>
     </div>
   </div>
@@ -475,45 +534,7 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>sho
 document.getElementById('replay').addEventListener('click',()=>show(key,true));
 show('arm',false);
 
-const P=[
- `<h4>Bandeja <small>WhatsApp · Messenger</small></h4>
-  <div class="row"><span class="ini">VR</span><span><b>Valentina R.</b><span>Hola! vi el anuncio de armonización…</span></span><span class="badge hot">Nuevo · 23:40</span></div>
-  <div class="row"><span class="ini">CM</span><span><b>Camila M.</b><span>¿Hacen carillas de resina?</span></span><span class="badge">Anuncio Sonrisa</span></div>
-  <div class="row"><span class="ini">JP</span><span><b>Javiera P.</b><span>Perfecto, nos vemos el jueves</span></span><span class="badge ok">Agendada</span></div>
-  <div class="row"><span class="ini">FS</span><span><b>Francisca S.</b><span>Me interesa botox para la frente</span></span><span class="badge">Messenger</span></div>
-  <p class="note">Ejemplo con datos ficticios.</p>`,
- `<h4>Valentina R. <small>respuesta en 6 segundos</small></h4>
-  <div class="wa" style="border-radius:14px"><div class="msgs" style="min-height:0">
-  <div class="m p">Hola! vi el anuncio de armonización facial 😊</div>
-  <div class="m b"><span class="tag">IA</span>¡Hola Valentina! Qué bueno que escribes.</div>
-  <div class="m b"><span class="tag">IA</span>¿Qué te gustaría mejorar?</div>
-  <div class="m p">El contorno de la mandíbula</div></div></div>
-  <p class="note">El guion lo define la clínica: tono, tratamientos y lo que el agente nunca dice.</p>`,
- `<h4>Agenda · Dra. evaluadora <small>esta semana</small></h4>
-  <div class="slots"><div class="slot off"><b>09:30</b><span>Lun</span></div><div class="slot sel"><b>11:00</b><span>Mié</span></div><div class="slot"><b>16:30</b><span>Jue</span></div><div class="slot off"><b>12:00</b><span>Jue</span></div><div class="slot"><b>10:00</b><span>Sáb</span></div><div class="slot off"><b>11:30</b><span>Sáb</span></div></div>
-  <p class="note">Las horas tachadas ya están ocupadas en el software clínico. El agente nunca las ofrece.</p>`,
- `<h4>Link de pago · Evaluación <small>pasarela chilena</small></h4>
-  <dl class="kv"><dt>Paciente</dt><dd>Valentina R.</dd><dt>Cita</dt><dd>Miércoles 11:00</dd><dt>Profesional</dt><dd>Dra. evaluadora</dd><dt>Estado</dt><dd><span class="badge ok">Pagada ✓</span></dd></dl>
-  <p class="note">El pago queda unido a la ficha del paciente y se cuadra con la caja de la clínica.</p>`,
- `<h4>Confirmaciones <small>mañana</small></h4>
-  <div class="row"><span class="ini">VR</span><span><b>Valentina R. · 11:00</b><span>Confirmó: “Ahí estaré 🙌”</span></span><span class="badge ok">Confirmada</span></div>
-  <div class="row"><span class="ini">JP</span><span><b>Javiera P. · 12:30</b><span>Mensaje enviado 10:00</span></span><span class="badge">Esperando</span></div>
-  <div class="row"><span class="ini">AL</span><span><b>Andrea L. · 16:00</b><span>Pidió cambiar la hora</span></span><span class="badge hot">Reagendar</span></div>
-  <p class="note">Ejemplo con datos ficticios.</p>`,
- `<h4>Embudo del mes <small>panel de la dueña</small></h4>
-  <div class="funnel">
-   <div><span>Conversaciones</span><span class="bar" style="width:100%"></span><b>420</b></div>
-   <div><span>Horas agendadas</span><span class="bar" style="width:34%"></span><b>142</b></div>
-   <div><span>Evaluaciones pagadas</span><span class="bar" style="width:21%"></span><b>88</b></div>
-   <div><span>Asistieron</span><span class="bar" style="width:17%"></span><b>71</b></div>
-   <div><span>Pacientes nuevos</span><span class="bar" style="width:8%"></span><b>33</b></div>
-  </div>
-  <p class="note">Ejemplo con datos ficticios. En cada clínica se llena solo con sus números reales.</p>`
-];
-const pane=document.getElementById('pane'),tabs=[...document.querySelectorAll('.tab')];
-function sel(i){tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));pane.innerHTML=P[i]}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();sel(n)}})});
-sel(0);
+
 }
 </script>
 </body>
