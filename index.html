@@ -51,7 +51,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700;max-width:8
 /* Encabezado */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--l)}
 header .in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-header .logo img{height:30px;display:block}
+header .logo img,header .logo svg{height:30px;width:auto;display:block}
 nav{display:flex;align-items:center;gap:26px;font-size:15px}
 nav a{color:var(--t);text-decoration:none}
 nav a:hover{color:var(--n2)}
@@ -244,7 +244,7 @@ footer{padding-block:36px;font-size:14px;color:var(--g)}
 footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;align-items:center}
 footer .links{display:flex;gap:22px;flex-wrap:wrap}
 footer a{color:var(--g)}
-footer img{height:22px;display:block}
+footer img,footer svg{height:22px;width:auto;display:block}
 
 @media(max-width:980px){
 .hero .in,.stage,.case,.founder{grid-template-columns:minmax(0,1fr)}
@@ -265,13 +265,15 @@ footer img{height:22px;display:block}
 .msgs{min-height:300px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.marca .tinta{stroke:var(--tinta-logo,#1C1917)}
+@media (prefers-color-scheme:dark){header{background:rgba(12,10,9,.92)!important;border-bottom-color:#292524!important}header .lk,header a:not(.btn){color:#FAFAF9}header{--tinta-logo:#FFFFFF}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="in">
-    <a class="logo" href="#inicio" aria-label="Hooku, inicio"><img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="98" height="30"></a>
+    <a class="logo" href="#inicio" aria-label="Hooku, inicio"><svg class="marca" width="98" height="30" viewBox="-8 -458 1772 546" role="img" aria-label="Hooku"><path d="M32 -418V-32M32 -150A118 118 0 0 1 268 -150V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/><path d="M370 -150C370 -290 380 -340 400 -440L580 -330Q713.0 -354 846 -330L1026 -440C1046 -340 1056 -290 1056 -150C1056 50 906 80 713.0 80C520 80 370 50 370 -150Z" fill="#F97316"/><path d="M450 -318Q560 -360 660 -312M766 -312Q866 -360 976 -318" fill="none" stroke="#FFF7ED" stroke-width="40" stroke-linecap="round"/><circle cx="560" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="574" cy="-160" r="50" fill="#1C1917"/><circle cx="866" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="880" cy="-160" r="50" fill="#1C1917"/><path d="M683.0 -26H743.0L713.0 44Z" fill="#FFF7ED" stroke="#FFF7ED" stroke-width="10" stroke-linejoin="round"/><path d="M1148 -418V-32M1368 -268L1176 -122M1248 -178L1372 -32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M1488 -268V-150A118 118 0 0 0 1724 -150M1724 -268V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/></svg></a>
     <nav aria-label="Principal">
       <a class="lk" href="#recorrido">Cómo funciona</a>
       <a class="lk" href="#recorrido-4">Reservas</a>
@@ -534,7 +536,7 @@ footer img{height:22px;display:block}
 
 <footer>
   <div class="in">
-    <img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="72" height="22">
+    <svg class="marca" width="72" height="22" viewBox="-8 -458 1772 546" role="img" aria-label="Hooku"><path d="M32 -418V-32M32 -150A118 118 0 0 1 268 -150V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/><path d="M370 -150C370 -290 380 -340 400 -440L580 -330Q713.0 -354 846 -330L1026 -440C1046 -340 1056 -290 1056 -150C1056 50 906 80 713.0 80C520 80 370 50 370 -150Z" fill="#F97316"/><path d="M450 -318Q560 -360 660 -312M766 -312Q866 -360 976 -318" fill="none" stroke="#FFF7ED" stroke-width="40" stroke-linecap="round"/><circle cx="560" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="574" cy="-160" r="50" fill="#1C1917"/><circle cx="866" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="880" cy="-160" r="50" fill="#1C1917"/><path d="M683.0 -26H743.0L713.0 44Z" fill="#FFF7ED" stroke="#FFF7ED" stroke-width="10" stroke-linejoin="round"/><path d="M1148 -418V-32M1368 -268L1176 -122M1248 -178L1372 -32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M1488 -268V-150A118 118 0 0 0 1724 -150M1724 -268V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/></svg>
     <div class="links"><a href="#recorrido">Cómo funciona</a><a href="#caso">Caso real</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="mailto:info@hooku.pro">info@hooku.pro</a></div>
     <span>© 2026 Hooku · Santiago, Chile</span>
   </div>

@@ -15,17 +15,19 @@
   header { border-bottom: 1px solid #E7E5E4; }
   .envoltura { max-width: 760px; margin: 0 auto; padding: 0 20px; }
   header .envoltura { height: 68px; display: flex; align-items: center; justify-content: space-between; }
-  header img { height: 28px; display: block; }
+  header img, header svg { height: 28px; width: auto; display: block; }
   a { color: #C2410C; }
   h1 { font-size: clamp(28px, 4vw, 38px); margin: 48px 0 6px; line-height: 1.2; }
   .fecha { color: #57534E; margin: 0 0 32px; font-size: 15px; }
   h2 { font-size: 20px; margin: 34px 0 8px; }
   p, li { color: #44403C; }
   footer { border-top: 1px solid #E7E5E4; margin-top: 56px; padding: 28px 0; font-size: 14px; color: #57534E; }
+.marca .tinta{stroke:var(--tinta-logo,#1C1917)}
+@media (prefers-color-scheme:dark){header{background:rgba(12,10,9,.92)!important;border-bottom-color:#292524!important}header .lk,header a:not(.btn){color:#FAFAF9}header{--tinta-logo:#FFFFFF}}
 </style>
 </head>
 <body>
-<header><div class="envoltura"><a href="/"><img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="92" height="28"></a><a href="/">Volver al inicio</a></div></header>
+<header><div class="envoltura"><a href="/"><svg class="marca" width="92" height="28" viewBox="-8 -458 1772 546" role="img" aria-label="Hooku"><path d="M32 -418V-32M32 -150A118 118 0 0 1 268 -150V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/><path d="M370 -150C370 -290 380 -340 400 -440L580 -330Q713.0 -354 846 -330L1026 -440C1046 -340 1056 -290 1056 -150C1056 50 906 80 713.0 80C520 80 370 50 370 -150Z" fill="#F97316"/><path d="M450 -318Q560 -360 660 -312M766 -312Q866 -360 976 -318" fill="none" stroke="#FFF7ED" stroke-width="40" stroke-linecap="round"/><circle cx="560" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="574" cy="-160" r="50" fill="#1C1917"/><circle cx="866" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="880" cy="-160" r="50" fill="#1C1917"/><path d="M683.0 -26H743.0L713.0 44Z" fill="#FFF7ED" stroke="#FFF7ED" stroke-width="10" stroke-linejoin="round"/><path d="M1148 -418V-32M1368 -268L1176 -122M1248 -178L1372 -32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M1488 -268V-150A118 118 0 0 0 1724 -150M1724 -268V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/></svg></a><a href="/">Volver al inicio</a></div></header>
 <main class="envoltura">
   <h1>Términos de servicio</h1>
   <p class="fecha">Última actualización: 5 de diciembre de 2026</p>
