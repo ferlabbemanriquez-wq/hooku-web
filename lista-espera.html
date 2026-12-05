@@ -60,8 +60,8 @@
 </main>
 <script>
 {
-  // Dirección del formulario del servicio de correo. Se completa al conectar el envío.
-  const DESTINO = '';
+  // Formulario de Brevo (lista «Lista de espera hooku.pro»). Responde sin CORS: se envía a ciegas.
+  const DESTINO = 'https://a31dbaac.sibforms.com/serve/MUIFALEEyNpa8K1k7VYe4dMI3_ByaVVFRpqwyHYcs0UmEpSuvlAtaynYaa9qUF5ggIlp4iLOBO-PJm6RHvaCnObN-_B8zBRGJ6sy_U2zwkiccNWs38kmDyG005YNDpfco2bRBeLdA1N_Ij9AEFeaeZCFYisFAIoV5VYQhyRaBrEUMhER4mExg7pmvTKu1JRqNPcTYLvOJRm5I0NQXA==?isAjax=1';
   const f = document.getElementById('lista'), c = document.getElementById('correo'), e = document.getElementById('error'), ok = document.getElementById('listo');
   f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -71,7 +71,7 @@
     const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Enviando…';
     try {
       if (!DESTINO) throw new Error('sin destino');
-      const datos = new FormData(); datos.append('EMAIL', correo);
+      const datos = new FormData(); datos.append('EMAIL', correo); datos.append('email_address_check', ''); datos.append('locale', 'es');
       await fetch(DESTINO, { method: 'POST', body: datos, mode: 'no-cors' });
       f.hidden = true; ok.hidden = false; ok.focus();
     } catch {
