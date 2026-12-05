@@ -216,6 +216,12 @@ nav a:hover{color:var(--n2)}
 .tile p{margin:0;color:var(--g);font-size:15px}
 .ico{width:44px;height:44px;border-radius:12px;background:var(--n3);color:var(--n2);display:grid;place-items:center;margin-bottom:16px}
 .ico svg{width:22px;height:22px}
+.shots{display:grid;gap:28px}
+.shot{margin:0;background:#fff;border:1px solid var(--l);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -34px rgba(28,25,23,.35)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:14px 18px;font-size:15px;color:var(--g);border-top:1px solid var(--l)}
+.nota{font-size:14px;color:var(--g);margin:18px 0 0}
+.contacto-dato{display:block;margin-top:14px;font-size:15px;color:var(--g)}
 .soft{background:var(--h);border-block:1px solid var(--l)}
 .step{position:relative}
 .step .k{font-size:14px;font-weight:700;color:var(--n2);margin-bottom:8px;display:block}
@@ -271,6 +277,7 @@ footer img{height:22px;display:block}
       <a class="lk" href="#recorrido-4">Reservas</a>
       <a class="lk" href="#problema">Problema</a>
       <a class="lk" href="#caso">Caso real</a>
+      <a class="lk" href="#panel">Panel</a>
       <a class="lk" href="#equipo">Equipo</a>
       <a class="btn sm" href="#contacto">Solicitar demo</a>
     </nav>
@@ -397,6 +404,17 @@ footer img{height:22px;display:block}
   </div>
 </section>
 
+<section id="panel">
+  <div class="in">
+    <h2>Así se ve el panel de la clínica.</h2>
+    <p class="sub">Capturas reales de Hooku. Para cuidar a los pacientes, los nombres y chats son de ejemplo.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/panel-chats.webp" width="1600" height="937" loading="lazy" alt="Panel de Hooku: lista de conversaciones de WhatsApp con tratamiento y puntaje, y un chat abierto donde el asistente agenda una evaluación"><figcaption>Conversaciones: cada chat muestra el tratamiento, el puntaje y si el asistente o el equipo lo está atendiendo.</figcaption></figure>
+      <figure class="shot"><img src="img/panel-agenda.webp" width="1600" height="937" loading="lazy" alt="Agenda semanal de Hooku con las evaluaciones agendadas por el asistente"><figcaption>Agenda: las evaluaciones que agenda el asistente aparecen con quién la agendó y por dónde llegó la persona.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="problema">
   <div class="in">
     <h2>Lo que hoy le cuesta pacientes a una clínica.</h2>
@@ -509,6 +527,7 @@ footer img{height:22px;display:block}
     <p>Estamos sumando nuevas clínicas en Chile. Escríbenos y te mostramos Hooku funcionando.</p>
     <a class="btn" href="mailto:info@hooku.pro?subject=Quiero%20conocer%20Hooku">Solicitar una demo</a>
     <span class="mail">o escríbenos a <a href="mailto:info@hooku.pro">info@hooku.pro</a></span>
+    <span class="contacto-dato">Hooku · Santiago, Chile · Respondemos en un día hábil</span>
   </div>
 </section>
 </main>
@@ -516,7 +535,7 @@ footer img{height:22px;display:block}
 <footer>
   <div class="in">
     <img src="hooku-logo-claro-transparente.svg" alt="Hooku" width="72" height="22">
-    <div class="links"><a href="#recorrido">Cómo funciona</a><a href="#caso">Caso real</a><a href="privacidad.html">Privacidad</a><a href="mailto:info@hooku.pro">info@hooku.pro</a></div>
+    <div class="links"><a href="#recorrido">Cómo funciona</a><a href="#caso">Caso real</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="mailto:info@hooku.pro">info@hooku.pro</a></div>
     <span>© 2026 Hooku · Santiago, Chile</span>
   </div>
 </footer>
