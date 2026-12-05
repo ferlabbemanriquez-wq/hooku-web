@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de espera · Hooku</title>
+<meta name="description" content="Hooku no tiene cupos para nuevas clínicas por ahora. Deja el correo de tu clínica y te avisamos cuando se libere uno.">
+<link rel="canonical" href="https://hooku.pro/lista-espera.html">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: Poppins, system-ui, sans-serif; color: #1C1917; background: #fff; line-height: 1.7; }
+  header { border-bottom: 1px solid #E7E5E4; }
+  .envoltura { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header .envoltura { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  header img, header svg { height: 28px; width: auto; display: block; }
+  a { color: #C2410C; }
+  h1 { font-size: clamp(28px, 4vw, 38px); margin: 48px 0 6px; line-height: 1.2; }
+  .fecha { color: #57534E; margin: 0 0 32px; font-size: 15px; }
+  h2 { font-size: 20px; margin: 34px 0 8px; }
+  p, li { color: #44403C; }
+  footer { border-top: 1px solid #E7E5E4; margin-top: 56px; padding: 28px 0; font-size: 14px; color: #57534E; }
+.marca .tinta{stroke:var(--tinta-logo,#1C1917)}
+@media (prefers-color-scheme:dark){header{background:rgba(12,10,9,.92)!important;border-bottom-color:#292524!important}header .lk,header a:not(.btn){color:#FAFAF9}header{--tinta-logo:#FFFFFF}}
+  .caja { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 18px; padding: clamp(22px,4vw,36px); margin: 28px 0 8px; }
+  label { display: block; font-weight: 600; margin: 0 0 8px; }
+  input[type=email] { width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; font: inherit; font-size: 17px; border: 1px solid #D6D3D1; border-radius: 12px; background: #fff; color: #1C1917; }
+  input[type=email]:focus { outline: 3px solid #FDBA74; border-color: #F97316; }
+  .enviar { margin-top: 14px; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #F97316; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .enviar[disabled] { opacity: .6; cursor: wait; }
+  .chica { font-size: 14px; color: #57534E; margin: 12px 0 0; }
+  .error { color: #B91C1C; font-size: 15px; margin: 10px 0 0; }
+  .listo h2 { margin-top: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><div class="envoltura"><a href="/"><svg class="marca" width="92" height="28" viewBox="-8 -458 1772 546" role="img" aria-label="Hooku"><path d="M32 -418V-32M32 -150A118 118 0 0 1 268 -150V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/><path d="M370 -150C370 -290 380 -340 400 -440L580 -330Q713.0 -354 846 -330L1026 -440C1046 -340 1056 -290 1056 -150C1056 50 906 80 713.0 80C520 80 370 50 370 -150Z" fill="#F97316"/><path d="M450 -318Q560 -360 660 -312M766 -312Q866 -360 976 -318" fill="none" stroke="#FFF7ED" stroke-width="40" stroke-linecap="round"/><circle cx="560" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="574" cy="-160" r="50" fill="#1C1917"/><circle cx="866" cy="-150" r="118" fill="#FFF7ED" class="tinta" stroke-width="64"/><circle cx="880" cy="-160" r="50" fill="#1C1917"/><path d="M683.0 -26H743.0L713.0 44Z" fill="#FFF7ED" stroke="#FFF7ED" stroke-width="10" stroke-linejoin="round"/><path d="M1148 -418V-32M1368 -268L1176 -122M1248 -178L1372 -32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><path d="M1488 -268V-150A118 118 0 0 0 1724 -150M1724 -268V-32" fill="none" class="tinta" stroke-width="64" stroke-linecap="round"/></svg></a><a href="/">Volver al inicio</a></div></header>
+<main class="envoltura">
+  <h1>Por ahora no tenemos cupos para nuevas clínicas.</h1>
+  <p class="fecha">Igual puedes sumarte a la lista de espera.</p>
+  <p>Hoy acompañamos a pocas clínicas para cuidar la calidad de la atención. Deja el correo de tu clínica y te escribimos apenas se libere un cupo.</p>
+
+  <div class="caja">
+    <form id="lista" novalidate>
+      <label for="correo">Correo de tu clínica</label>
+      <input id="correo" name="email" type="email" autocomplete="email" inputmode="email" placeholder="contacto@tuclinica.cl" required>
+      <button class="enviar" type="submit">Unirme a la lista de espera</button>
+      <p class="error" id="error" role="alert" hidden></p>
+      <p class="chica">Usamos tu correo solo para avisarte del cupo y enviarte el material de regalo. Más detalle en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+    <div class="listo" id="listo" hidden tabindex="-1">
+      <h2>Revisa tu correo.</h2>
+      <p>Te acabamos de enviar una master class para aumentar las asistencias de tu clínica sin tener que seguir pegado al celular.</p>
+      <p class="chica">Si no lo ves en unos minutos, revisa la carpeta de spam o promociones.</p>
+    </div>
+  </div>
+</main>
+<script>
+{
+  // Dirección del formulario del servicio de correo. Se completa al conectar el envío.
+  const DESTINO = '';
+  const f = document.getElementById('lista'), c = document.getElementById('correo'), e = document.getElementById('error'), ok = document.getElementById('listo');
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    e.hidden = true;
+    const correo = c.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { e.textContent = 'Revisa el correo: parece incompleto.'; e.hidden = false; c.focus(); return; }
+    const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Enviando…';
+    try {
+      if (!DESTINO) throw new Error('sin destino');
+      const datos = new FormData(); datos.append('EMAIL', correo);
+      await fetch(DESTINO, { method: 'POST', body: datos, mode: 'no-cors' });
+      f.hidden = true; ok.hidden = false; ok.focus();
+    } catch {
+      e.textContent = 'No pudimos guardar tu correo. Inténtalo de nuevo o escríbenos a info@hooku.pro.'; e.hidden = false;
+      b.disabled = false; b.textContent = 'Unirme a la lista de espera';
+    }
+  });
+}
+</script>
+<footer><div class="envoltura">© 2026 Hooku · Santiago, Chile · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="mailto:info@hooku.pro">info@hooku.pro</a></div></footer>
+</body>
+</html>
