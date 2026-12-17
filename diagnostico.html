@@ -169,7 +169,7 @@ function etiqueta(q){ const v = S.r[q.id]; if(q.texto) return (v||'').trim(); co
 async function enviar(extra){
   const d = calcular(), f = new FormData();
   f.append('EMAIL', S.lead.correo); f.append('email_address_check', ''); f.append('locale', 'es');
-  f.append('NOMBRE', S.lead.nombre); f.append('CLINICA', S.lead.clinica); f.append('WHATSAPP', S.lead.fono);
+  f.append('NOMBRE', S.lead.nombre); f.append('CLINICA', S.lead.clinica); f.append('FONO', S.lead.fono);
   PREGUNTAS.forEach(q => f.append('DX_' + q.id.toUpperCase(), etiqueta(q)));
   f.append('DX_FUGA', d.fuga); f.append('DX_MONTO', String(Math.round(d.g[d.fuga] || 0)));
   if(extra) Object.keys(extra).forEach(k => f.append(k, extra[k]));
