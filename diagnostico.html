@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de sillones vacíos · Hooku</title>
+<meta name="description" content="Responde 10 preguntas sobre tu clínica y descubre en qué paso se pierden más pacientes, cuánto te cuesta al mes y qué hacer primero.">
+<link rel="canonical" href="https://hooku.pro/diagnostico.html">
+<meta name="theme-color" content="#1C1917">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hooku.pro/diagnostico.html">
+<meta property="og:site_name" content="Hooku">
+<meta property="og:title" content="Diagnóstico de sillones vacíos para tu clínica">
+<meta property="og:description" content="10 preguntas, 4 minutos. Descubre dónde se quedan los pacientes que tu clínica ya consiguió.">
+<meta property="og:image" content="https://hooku.pro/og-hooku.png">
+<meta property="og:locale" content="es_CL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: un solo mundo visual, la versión oscura de la marca Hooku.
+   60 % tinta, 30 % crema (texto y superficies), 10 % naranja solo en lo que se toca o en la cifra clave.
+   Tres tamaños de letra: título, subtítulo y texto. Una columna de lectura de ~62 caracteres. */
+:root{
+  color-scheme: dark;
+  --tinta:#1C1917;
+  --tinta-2:#292524;
+  --linea:#44403C;
+  --crema:#FFF7ED;
+  --suave:#D6D3D1;
+  --naranja:#F97316;
+  --naranja-suave:#FB923C;
+  --ambar:#FBBF24;
+  --f: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-titulo: clamp(1.6rem, 1.2rem + 1.8vw, 2.1rem);
+  --t-sub: 1.2rem;
+  --t-texto: 1rem;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--tinta);color:var(--crema);font-family:var(--f);font-size:var(--t-texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+.pagina{max-width:680px;margin:0 auto;padding:24px 20px 72px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header a{display:block;min-height:44px;display:grid;place-items:center}
+header svg{width:124px;height:auto;display:block}
+.paso{color:var(--suave);font-variant-numeric:tabular-nums}
+.barra{height:6px;background:var(--tinta-2);border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--crema);border-radius:3px;transition:width .25s ease}
+@media (prefers-reduced-motion: reduce){.barra i{transition:none}}
+h1{font-size:var(--t-titulo);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:var(--t-sub);font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+.sec{color:var(--suave)}
+.bloque{display:flex;flex-direction:column;gap:16px}
+.lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.lista li{display:flex;gap:12px;align-items:flex-start}
+.lista b{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--linea);display:grid;place-items:center;font-weight:500;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+.principal{background:var(--naranja);color:var(--tinta);border:0;border-radius:10px;min-height:52px;padding:12px 24px;font-weight:600;width:100%}
+.principal:hover{background:var(--naranja-suave)}
+.principal:disabled{opacity:.45;cursor:not-allowed}
+.opciones{display:flex;flex-direction:column;gap:10px}
+.opcion{background:var(--tinta-2);border:1px solid var(--linea);border-radius:10px;min-height:52px;padding:12px 16px;text-align:left;display:flex;align-items:center;gap:12px;width:100%}
+.opcion:hover{border-color:var(--naranja-suave)}
+.opcion[aria-pressed="true"]{border-color:var(--naranja);box-shadow:inset 0 0 0 1px var(--naranja)}
+.opcion::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--suave)}
+.opcion[aria-pressed="true"]::before{border-color:var(--naranja);background:radial-gradient(var(--naranja) 45%, transparent 50%)}
+.enlace{background:none;border:0;padding:0;min-height:44px;color:var(--naranja-suave);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+input[type=text],input[type=email],input[type=tel],textarea{font:inherit;color:var(--crema);background:var(--tinta-2);border:1px solid var(--linea);border-radius:10px;min-height:52px;padding:12px 14px;width:100%}
+textarea{min-height:132px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--naranja-suave);outline:none}
+.acepto{flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;min-height:44px}
+.acepto input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--naranja)}
+.error{color:var(--ambar)}
+/* Resultado */
+.cifra{border:1px solid var(--linea);border-radius:14px;padding:22px;background:var(--tinta-2);display:flex;flex-direction:column;gap:8px}
+.cifra strong{font-size:var(--t-titulo);font-weight:600;color:var(--naranja-suave);line-height:1.15;font-variant-numeric:tabular-nums}
+.embudo{display:flex;flex-direction:column;gap:14px}
+.etapa{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.etapa .n{font-variant-numeric:tabular-nums;font-weight:500}
+.etapa .riel{grid-column:1/-1;height:14px;background:var(--tinta-2);border-radius:7px;position:relative;overflow:visible}
+.etapa .riel i{position:absolute;left:0;top:0;bottom:0;background:var(--crema);border-radius:7px}
+.etapa.fuga .riel i{background:var(--ambar)}
+.etapa .riel u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--suave)}
+.etapa .nota{grid-column:1/-1;color:var(--suave)}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--suave)}
+.leyenda span{display:flex;align-items:center;gap:8px}
+.leyenda i{width:18px;height:10px;border-radius:5px;background:var(--crema);display:block}
+.leyenda i.f{background:var(--ambar)}
+.leyenda i.v{width:2px;height:16px;border-radius:0;background:var(--suave)}
+.plan{counter-reset:p;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.plan li{border-left:3px solid var(--linea);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:4px}
+.plan li b{font-weight:600}
+.plan li span{color:var(--suave)}
+hr{border:0;border-top:1px solid var(--linea);margin:0;width:100%}
+footer{color:var(--suave);border-top:1px solid var(--linea);padding-top:20px}
+footer a,.acepto a{color:var(--naranja-suave)}
+.listo{border:1px solid var(--linea);border-radius:14px;padding:22px;background:var(--tinta-2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header>
+    <a href="/" aria-label="Ir al inicio de Hooku"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -900 3478 1060" role="img" aria-label="Hooku"><defs><clipPath id="kc"><rect x="69" y="-549" width="509" height="549"/></clipPath></defs><g fill="#FFF7ED"><g><rect x="69" y="-703" width="140" height="703"/><rect x="508" y="-703" width="140" height="703"/><rect x="200" y="-411" width="316" height="114"/></g><g transform="translate(2053,0)"><rect x="69" y="-750" width="140" height="750"/><g clip-path="url(#kc)" fill="none" stroke="#FFF7ED" stroke-width="134"><path d="M187 -200L516 -600"/><path d="M206 -330L516 30" stroke-width="140"/></g></g><g transform="translate(2637,0)"><path d="M134 -549V-200A193.75 147 0 0 0 521.5 -200" fill="none" stroke="#FFF7ED" stroke-width="140"/><rect x="451" y="-549" width="141" height="549"/></g></g><path d="M718.8 -337.06C718.8 -672.82 747.4 -744.32 781.72 -864.44L947.6 -732.88Q1385 -778.64 1822.4 -732.88L1988.28 -864.44C2022.6 -744.32 2051.2 -672.82 2051.2 -337.06C2051.2 70.2 1671 70.2 1385 70.2C1099 70.2 718.8 70.2 718.8 -337.06Z" fill="#F97316"/><path d="M842.92 -603.04Q1066 -694.56 1271.92 -603.04M1498.08 -603.04Q1704 -694.56 1927.08 -603.04" fill="none" stroke="#FFF7ED" stroke-width="87.04" stroke-linecap="round"/><circle cx="1066" cy="-277" r="218" fill="#1C1917" stroke="#FFF7ED" stroke-width="136"/><circle cx="1088.88" cy="-294.16" r="90" fill="#FFF7ED"/><circle cx="1704" cy="-277" r="218" fill="#1C1917" stroke="#FFF7ED" stroke-width="136"/><circle cx="1726.88" cy="-294.16" r="90" fill="#FFF7ED"/><path d="M1327.8 -82.52H1442.2Q1442.2 60.48 1393.58 94.8Q1364.98 3.28 1327.8 -82.52Z" fill="#FFF7ED"/></svg></a>
+    <span class="paso" id="paso"></span>
+  </header>
+  <div class="barra" id="barra" hidden><i id="avance"></i></div>
+  <div id="vista" class="bloque" aria-live="polite"></div>
+  <noscript><p>Para hacer el diagnóstico necesitas activar JavaScript en tu navegador.</p></noscript>
+  <footer>© 2026 Hooku · Santiago, Chile · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="mailto:info@hooku.pro">info@hooku.pro</a></footer>
+</main>
+
+<script>
+/* ---------- Contenido ---------- */
+// Varas de referencia. Asistencia y cierre vienen de las metas de Antü; la de agenda es provisoria.
+const VARA = { agenda: 0.30, asistencia: 0.70, cierre: 0.35 };
+
+const PREGUNTAS = [
+  { id:'tipo', t:'¿Qué tipo de clínica tienes?', o:[
+    ['dental','Dental'],['estetica','Estética'],['ambas','Dental y estética'],['otra','Otra especialidad']] },
+  { id:'contactos', t:'¿Cuántas personas nuevas escriben o llaman en un mes?', a:'Cuenta WhatsApp, Instagram, teléfono y formularios.', o:[
+    [30,'Menos de 50'],[100,'Entre 50 y 150'],[275,'Entre 150 y 400'],[500,'Más de 400'],['ns','No lo sé']] },
+  { id:'respuesta', t:'¿Cuánto tardan en responder un mensaje nuevo?', o:[
+    ['5min','Menos de 5 minutos'],['1h','Dentro de una hora'],['dia','El mismo día'],['tarde','Al día siguiente o después'],['ns','No lo sé']] },
+  { id:'agenda', t:'De cada 10 personas que escriben, ¿cuántas agendan una evaluación?', o:[
+    [0.10,'1 o menos'],[0.25,'2 o 3'],[0.45,'4 o 5'],[0.65,'6 o más'],['ns','No lo sé']] },
+  { id:'asistencia', t:'De cada 10 evaluaciones agendadas, ¿cuántas personas llegan?', o:[
+    [0.50,'5 o menos'],[0.60,'6'],[0.70,'7'],[0.85,'8 o más'],['ns','No lo sé']] },
+  { id:'prepago', t:'¿Cobras la evaluación al momento de reservar?', o:[
+    ['siempre','Sí, siempre'],['aveces','A veces'],['no','No, se paga en la clínica o es gratis']] },
+  { id:'cierre', t:'De cada 10 presupuestos que entregas, ¿cuántos se aceptan?', o:[
+    [0.20,'2 o menos'],[0.35,'3 o 4'],[0.55,'5 o 6'],[0.75,'7 o más'],['ns','No lo sé']] },
+  { id:'ticket', t:'¿Cuánto vale en promedio un tratamiento aceptado?', o:[
+    [150000,'Menos de $200.000'],[350000,'Entre $200.000 y $500.000'],[900000,'Entre $500.000 y $1.500.000'],[2000000,'Más de $1.500.000']] },
+  { id:'dolor', t:'¿Cuál es hoy tu mayor dolor de cabeza para llenar la agenda?', a:'Escríbelo con tus palabras. Mientras más detalle, mejor sale tu plan.', texto:true },
+  { id:'deseo', t:'Si un sistema resolviera una sola cosa en tu clínica, ¿cuál elegirías?', a:'Esta respuesta nos dice qué construir primero.', texto:true }
+];
+const SUPUESTO = { contactos:100, agenda:0.25, asistencia:0.60, cierre:0.30 };
+
+const PLANES = {
+  agenda: { nombre:'de la conversación a la agenda', pasos:[
+    ['Responder en menos de 5 minutos, también fuera de horario','Quien escribe está comparando clínicas en ese momento. La primera que responde bien suele quedarse con la hora.'],
+    ['Ofrecer una sola puerta de entrada: la evaluación','Dos horas concretas para elegir funcionan mejor que preguntar cuándo puede.'],
+    ['Seguir a quien dejó de contestar','Dos intentos amables en 48 horas y se cierra el chat. Sin esto, cada conversación a medias es un sillón que nunca se ocupó.']]},
+  asistencia: { nombre:'de la agenda al sillón', pasos:[
+    ['Cobrar la evaluación al reservar','Quien paga al agendar llega mucho más que quien solo dijo que sí. Un link de pago basta.'],
+    ['Confirmar 24 horas antes con respuesta obligada','Quien no confirma pasa a una lista corta para llamar ese mismo día.'],
+    ['Liberar la hora que nadie confirmó','12 horas antes se ofrece a la lista de espera, para que el sillón no quede vacío.']]},
+  cierre: { nombre:'del presupuesto al tratamiento', pasos:[
+    ['Entregar el presupuesto en la misma evaluación','Con una primera etapa que se pueda pagar ese día, mientras la persona todavía tiene la decisión fresca.'],
+    ['Retomar cada presupuesto abierto','Un mensaje a los 3, 7 y 15 días. La mayoría de los presupuestos no se rechaza: se olvida.'],
+    ['Anotar el motivo de cada no','Precio, miedo o tiempo piden respuestas distintas. Sin el motivo no hay qué corregir.']]},
+  volumen: { nombre:'la cantidad de personas que llega', pasos:[
+    ['Mantener lo que ya funciona y medirlo cada semana','Tus tres pasos están sobre la vara. El riesgo ahora es que bajen sin que nadie lo note.'],
+    ['Subir el número de contactos de calidad','Con un embudo sano, cada persona nueva rinde. Aquí sí conviene invertir en anuncios y contenido.'],
+    ['Reactivar a quienes ya te conocen','Pacientes sin control hace un año y presupuestos antiguos cuestan menos que un contacto nuevo.']]}
+};
+
+/* ---------- Envío ---------- */
+// Formulario de Brevo (lista «Lista de espera hooku.pro»). Responde sin CORS: se envía a ciegas.
+// Brevo guarda solo los campos que existan como atributos del contacto; el resto lo descarta.
+const DESTINO = 'https://a31dbaac.sibforms.com/serve/MUIFALEEyNpa8K1k7VYe4dMI3_ByaVVFRpqwyHYcs0UmEpSuvlAtaynYaa9qUF5ggIlp4iLOBO-PJm6RHvaCnObN-_B8zBRGJ6sy_U2zwkiccNWs38kmDyG005YNDpfco2bRBeLdA1N_Ij9AEFeaeZCFYisFAIoV5VYQhyRaBrEUMhER4mExg7pmvTKu1JRqNPcTYLvOJRm5I0NQXA==?isAjax=1';
+function etiqueta(q){ const v = S.r[q.id]; if(q.texto) return (v||'').trim(); const o = q.o.find(x => x[0] === v); return o ? o[1] : ''; }
+async function enviar(extra){
+  const d = calcular(), f = new FormData();
+  f.append('EMAIL', S.lead.correo); f.append('email_address_check', ''); f.append('locale', 'es');
+  f.append('NOMBRE', S.lead.nombre); f.append('CLINICA', S.lead.clinica); f.append('FONO', S.lead.fono);
+  PREGUNTAS.forEach(q => f.append('DX_' + q.id.toUpperCase(), etiqueta(q)));
+  f.append('DX_FUGA', d.fuga); f.append('DX_MONTO', String(Math.round(d.g[d.fuga] || 0)));
+  if(extra) Object.keys(extra).forEach(k => f.append(k, extra[k]));
+  await fetch(DESTINO, { method:'POST', body:f, mode:'no-cors' });
+}
+
+/* ---------- Estado ---------- */
+let S = { paso: -1, r: {}, lead: { nombre:'', clinica:'', correo:'', fono:'', acepto:false }, lista:false };
+const $ = id => document.getElementById(id);
+const vista = $('vista');
+const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TOTAL = PREGUNTAS.length;
+
+function ir(p){ S.paso = p; pintar(); window.scrollTo(0,0); const h = vista.querySelector('h1'); if(h){h.tabIndex=-1; h.focus({preventScroll:true});} }
+
+function pintar(){
+  const p = S.paso;
+  const enPreguntas = p >= 0 && p <= TOTAL;
+  $('barra').hidden = !enPreguntas;
+  $('paso').textContent = p >= 0 && p < TOTAL ? `Pregunta ${p+1} de ${TOTAL}` : (p === TOTAL ? 'Último paso' : '');
+  if(enPreguntas) $('avance').style.width = Math.round((p / (TOTAL+1)) * 100) + '%';
+  if(p < 0) return inicio();
+  if(p < TOTAL) return pregunta(PREGUNTAS[p]);
+  if(p === TOTAL) return datos();
+  return resultado();
+}
+
+function inicio(){
+  vista.innerHTML = `
+    <h1>Descubre dónde se quedan los pacientes que tu clínica ya consiguió</h1>
+    <p class="sec">Responde 10 preguntas sobre tu clínica y recibe un diagnóstico hecho para ti: en qué paso se pierden más personas, cuánto te cuesta al mes y qué hacer primero.</p>
+    <ul class="lista">
+      <li><b>1</b><span>Respondes en unos 4 minutos, sin planillas ni claves.</span></li>
+      <li><b>2</b><span>Ves tu embudo completo, comparado con una vara de referencia.</span></li>
+      <li><b>3</b><span>Te llevas un plan de 3 pasos para tu fuga principal.</span></li>
+    </ul>
+    <button class="principal" id="empezar">Empezar mi diagnóstico</button>
+    <p class="sec">Gratis. Pensado para dueños de clínicas dentales y de estética.</p>`;
+  $('empezar').onclick = () => ir(0);
+}
+
+function pregunta(q){
+  const val = S.r[q.id];
+  let cuerpo;
+  if(q.texto){
+    cuerpo = `<label for="campo-${q.id}"><span class="sec" style="font-weight:400">${q.a}</span>
+      <textarea id="campo-${q.id}" maxlength="600">${esc(val||'')}</textarea></label>
+      <button class="principal" id="seguir">Continuar</button>`;
+  } else {
+    cuerpo = (q.a ? `<p class="sec">${q.a}</p>` : '') + `<div class="opciones">` +
+      q.o.map(([v,l],i) => `<button class="opcion" data-i="${i}" aria-pressed="${val===v}">${l}</button>`).join('') + `</div>`;
+  }
+  vista.innerHTML = `<h1>${q.t}</h1>${cuerpo}<button class="enlace" id="atras">Volver a la pregunta anterior</button>`;
+  $('atras').onclick = () => ir(S.paso - 1);
+  if(q.texto){
+    const c = $('campo-'+q.id);
+    c.oninput = () => { S.r[q.id] = c.value; };
+    $('seguir').onclick = () => ir(S.paso + 1);
+  } else {
+    vista.querySelectorAll('.opcion').forEach(b => b.onclick = () => { S.r[q.id] = q.o[+b.dataset.i][0]; ir(S.paso + 1); });
+  }
+}
+
+function datos(){
+  const L = S.lead;
+  vista.innerHTML = `
+    <h1>Tu diagnóstico está listo. ¿A quién se lo mostramos?</h1>
+    <p class="sec">Lo verás en pantalla apenas completes estos datos.</p>
+    <form id="f" class="bloque" novalidate>
+      <label for="l-nombre">Tu nombre<input type="text" id="l-nombre" autocomplete="name" value="${esc(L.nombre)}"></label>
+      <label for="l-clinica">Nombre de tu clínica<input type="text" id="l-clinica" autocomplete="organization" value="${esc(L.clinica)}"></label>
+      <label for="l-correo">Correo<input type="email" id="l-correo" autocomplete="email" value="${esc(L.correo)}"></label>
+      <label for="l-fono">WhatsApp<input type="tel" id="l-fono" autocomplete="tel" placeholder="+56 9" value="${esc(L.fono)}"></label>
+      <label class="acepto" for="l-acepto"><input type="checkbox" id="l-acepto" ${L.acepto?'checked':''}><span>Acepto que Hooku use mis respuestas para preparar mi diagnóstico y escribirme sobre él. Puedo pedir que borren mis datos cuando quiera. <a href="privacidad.html">Ver política de privacidad</a>.</span></label>
+      <p class="error" id="err" hidden></p>
+      <button class="principal" type="submit">Ver mi diagnóstico</button>
+    </form>
+    <button class="enlace" id="atras">Volver a la pregunta anterior</button>`;
+  const leer = () => { L.nombre=$('l-nombre').value.trim(); L.clinica=$('l-clinica').value.trim(); L.correo=$('l-correo').value.trim(); L.fono=$('l-fono').value.trim(); L.acepto=$('l-acepto').checked; };
+  $('f').oninput = leer;
+  $('atras').onclick = () => ir(TOTAL - 1);
+  $('f').onsubmit = e => {
+    e.preventDefault(); leer();
+    let m = '';
+    if(!L.nombre) m = 'Falta tu nombre.';
+    else if(!/^\S+@\S+\.\S+$/.test(L.correo)) m = 'Revisa el correo: debe tener la forma nombre@dominio.cl.';
+    else if(L.fono.replace(/\D/g,'').length < 8) m = 'Revisa el WhatsApp: faltan números.';
+    else if(!L.acepto) m = 'Marca la casilla para poder preparar tu diagnóstico.';
+    if(m){ $('err').textContent = m; $('err').hidden = false; return; }
+    const b = $('f').querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Preparando tu diagnóstico…';
+    enviar().then(() => ir(TOTAL + 1)).catch(() => {
+      b.disabled = false; b.textContent = 'Ver mi diagnóstico';
+      $('err').textContent = 'No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo, o escríbenos a info@hooku.pro.'; $('err').hidden = false;
+    });
+  };
+}
+
+function calcular(){
+  const r = S.r, ns = [];
+  const v = k => { if(r[k] === 'ns' || r[k] === undefined){ ns.push(k); return SUPUESTO[k]; } return r[k]; };
+  const C = v('contactos'), a = v('agenda'), s = v('asistencia'), c = v('cierre'), T = r.ticket || 350000;
+  const agendan = C*a, llegan = agendan*s, aceptan = llegan*c, ingreso = aceptan*T;
+  const g = {
+    agenda: a < VARA.agenda ? ingreso*(VARA.agenda/a - 1) : 0,
+    asistencia: s < VARA.asistencia ? ingreso*(VARA.asistencia/s - 1) : 0,
+    cierre: c < VARA.cierre ? ingreso*(VARA.cierre/c - 1) : 0
+  };
+  let fuga = Object.keys(g).sort((x,y) => g[y]-g[x])[0];
+  if(g[fuga] <= 0) fuga = 'volumen';
+  return { C, a, s, c, T, agendan, llegan, aceptan, ingreso, g, fuga, ns, vacios: agendan - llegan };
+}
+
+function resultado(){
+  const d = calcular(), r = S.r, plan = PLANES[d.fuga];
+  const n = x => Math.round(x).toLocaleString('es-CL');
+  const nombre = S.lead.nombre ? S.lead.nombre.split(' ')[0] : '';
+  const cifra = d.fuga === 'volumen'
+    ? `<span>Tus tres pasos están en la vara o sobre ella.</span><strong>Tu techo es cuánta gente llega</strong><span class="sec">Con ${n(d.C)} contactos al mes, tu embudo deja cerca de ${clp(d.ingreso)} en tratamientos nuevos.</span>`
+    : `<span>Tu fuga principal está en el paso ${plan.nombre}.</span><strong>${clp(d.g[d.fuga])} al mes</strong><span class="sec">Es lo que dejarías de perder si ese paso llegara a la vara de referencia, sin conseguir un solo contacto nuevo.</span>`;
+  const etapa = (k, titulo, cant, tasa, vara, base) => {
+    const ancho = Math.max(2, Math.round(cant / d.C * 100));
+    const marca = vara ? `<u style="left:${Math.min(100, Math.round(base * vara / d.C * 100))}%"></u>` : '';
+    const nota = vara ? `<span class="nota">${(Math.round(tasa*100)/10).toLocaleString("es-CL")} de cada 10. Vara: ${(Math.round(vara*100)/10).toLocaleString("es-CL")} de cada 10.${d.ns.includes(k) ? ' No mides este número, usamos un valor típico.' : ''}</span>` : (d.ns.includes('contactos') ? `<span class="nota">No mides este número, usamos 100 como ejemplo.</span>` : '');
+    return `<div class="etapa ${k===d.fuga?'fuga':''}"><span>${titulo}</span><span class="n">${n(cant)}</span><div class="riel"><i style="width:${ancho}%"></i>${marca}</div>${nota}</div>`;
+  };
+  const extras = [];
+  if(d.ns.length) extras.push(['Primer hallazgo: hay números que nadie mira', `Respondiste «no lo sé» en ${d.ns.length} ${d.ns.length===1?'pregunta':'preguntas'}. Lo que no se mide no se puede mejorar, y es lo primero que ordenaríamos.`]);
+  if(['dia','tarde'].includes(r.respuesta) && d.fuga !== 'agenda') extras.push(['Tu tiempo de respuesta también pesa', 'Hoy los mensajes nuevos esperan horas. Aunque no sea tu fuga principal, cada hora enfría a la persona.']);
+  if(r.prepago !== 'siempre' && d.fuga !== 'asistencia') extras.push(['Reservar sin pago deja la agenda frágil', 'Mientras la evaluación no se pague al reservar, tu asistencia depende de la buena voluntad de cada persona.']);
+  const pasos = plan.pasos.map(([b,t],i) => `<li><b>${i+1}. ${b}</b><span>${t}</span></li>`).join('');
+  const propio = r.dolor && r.dolor.trim() ? `<p class="sec">Nos dijiste que tu mayor dolor de cabeza es: «${esc(r.dolor.trim())}». Lo leeremos antes de escribirte.</p>` : '';
+  vista.innerHTML = `
+    <h1>${nombre ? esc(nombre)+', este' : 'Este'} es el diagnóstico de ${S.lead.clinica ? esc(S.lead.clinica) : 'tu clínica'}</h1>
+    <div class="cifra">${cifra}</div>
+    <div class="bloque">
+      <h2>Tu embudo en un mes</h2>
+      <div class="embudo">
+        ${etapa('contactos','Personas que escriben', d.C)}
+        ${etapa('agenda','Agendan evaluación', d.agendan, d.a, VARA.agenda, d.C)}
+        ${etapa('asistencia','Llegan a la clínica', d.llegan, d.s, VARA.asistencia, d.agendan)}
+        ${etapa('cierre','Aceptan el tratamiento', d.aceptan, d.c, VARA.cierre, d.llegan)}
+      </div>
+      <div class="leyenda"><span><i></i>Tu clínica</span><span><i class="f"></i>Tu fuga principal</span><span><i class="v"></i>Vara de referencia</span></div>
+      <p class="sec">Cada mes, cerca de ${n(d.vacios)} evaluaciones agendadas no llegan. Son sillones que ya estaban reservados y quedaron vacíos.</p>
+    </div>
+    <hr>
+    <div class="bloque">
+      <h2>Tu plan: 3 pasos para ${d.fuga==='volumen' ? 'crecer desde aquí' : 'cerrar esa fuga'}</h2>
+      <ol class="plan">${pasos}</ol>
+      ${propio}
+    </div>
+    ${extras.length ? `<hr><div class="bloque"><h2>También vimos esto</h2><ol class="plan">${extras.map(([b,t]) => `<li><b>${b}</b><span>${t}</span></li>`).join('')}</ol></div>` : ''}
+    <hr>
+    <div class="bloque" id="cierre">
+      ${S.lista ? listo() : `
+      <h2>Hooku hace estos 3 pasos por ti, pero hoy no tiene cupos</h2>
+      <p class="sec">Trabajamos con pocas clínicas a la vez. Si entras a la lista de espera, te avisamos por correo cuando se abra un cupo.</p>
+      <button class="principal" id="lista">Unirme a la lista de espera</button>`}
+    </div>
+    <p class="sec">Las cifras son estimaciones hechas con tus propias respuestas. No son una promesa de resultados.</p>
+    <button class="enlace" id="otra">Responder de nuevo</button>`;
+  const b = $('lista'); if(b) b.onclick = () => { b.disabled = true; enviar({ DX_LISTA: 'si' }).catch(() => {}).then(() => { S.lista = true; $('cierre').innerHTML = listo(); }); };
+  $('otra').onclick = () => { S = { paso:-1, r:{}, lead:{nombre:'',clinica:'',correo:'',fono:'',acepto:false}, lista:false }; ir(-1); };
+}
+function listo(){ return `<div class="listo"><h2>Quedaste en la lista de espera</h2><p class="sec">Te escribiremos al correo que dejaste cuando se abra un cupo.</p></div>`; }
+
+/* ---------- Arranque ---------- */
+pintar();
+</script>
+</body>
+</html>
